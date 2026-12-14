@@ -38,7 +38,7 @@ User-agent: Meta-ExternalFetcher
 User-agent: DuckAssistBot
 User-agent: MistralAI-User
 User-agent: YouBot
-Disallow: /assets/cv.pdf
+Disallow: /assets/
 
 # Arama motorlari: her sey acik.
 User-agent: Googlebot
@@ -49,6 +49,6 @@ Allow: /
 
 # Digerleri (yeni/bilinmeyen tarayicilar dahil): CV kapali.
 User-agent: *
-Disallow: /assets/cv.pdf
+Disallow: /assets/
 
 Sitemap: https://egeuzun.me/sitemap.xml
