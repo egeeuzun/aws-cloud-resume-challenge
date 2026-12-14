@@ -8,6 +8,9 @@ var TRAINING = /gptbot|claudebot|anthropic-ai|ccbot|bytespider|meta-externalagen
 // "iPhone OS 13_2_3" gercek bir tarayici degil, CV'yi en cok ceken kaziyicinin sabit UA'si.
 var CV_BLOCKED = /oai-searchbot|chatgpt-user|claude-searchbot|claude-user|perplexity|meta-externalfetcher|duckassistbot|mistralai-user|youbot|iphone os 13_2_3/;
 
+// CV'nin adi degisse de koruma kalksin diye /assets/ altindaki tum PDF'ler (eski /assets/cv.pdf dahil).
+var CV_PATH = /^\/assets\/.+\.pdf$/i;
+
 function handler(event) {
     var request = event.request;
     if (request.uri === '/robots.txt') {
@@ -16,7 +19,7 @@ function handler(event) {
 
     var header = request.headers['user-agent'];
     var ua = header ? header.value.toLowerCase() : '';
-    if (TRAINING.test(ua) || (request.uri === '/assets/cv.pdf' && CV_BLOCKED.test(ua))) {
+    if (TRAINING.test(ua) || (CV_PATH.test(request.uri) && CV_BLOCKED.test(ua))) {
         return {
             statusCode: 403,
             statusDescription: 'Forbidden',
