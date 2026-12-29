@@ -197,6 +197,7 @@ tbody th { font-weight: 600; }
 .page-head { padding-block: var(--s7) var(--s6); display: grid; gap: var(--s4); }
 .page-head h1 { font-size: var(--t-2xl); max-width: 26ch; }
 .page-head .lead { max-width: 62ch; font-size: var(--t-m); line-height: 1.6; color: var(--ink-2); }
+.update { max-width: 72ch; padding: var(--s4); border: 1px solid var(--line-strong); border-radius: var(--r-plate); background: var(--surface); font-size: var(--t-s); }
 .with-toc { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--s7) var(--s8); border-top: 1px solid var(--line-strong); padding-top: var(--s6); }
 .toc { position: sticky; top: var(--s5); align-self: start; font-size: var(--t-s); }
 .toc p { font-weight: 600; color: var(--ink-2); margin-bottom: var(--s2); }

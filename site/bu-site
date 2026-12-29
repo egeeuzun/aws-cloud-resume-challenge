@@ -73,10 +73,17 @@
       <div class="prose">
         <section id="yollar">
           <h2 data-i18n="site.toc1">Mimari</h2>
+          <p data-i18n="site.arch.1">Site üç yoldan çalışıyor. Çizimdeki numaralar aşağıdakilerle aynı.</p>
           <figure class="drawing">
-            <div class="table-scroll"><a href="/img/bu-site-tr.png" lang="tr" class="only-tr" aria-label="egeuzun.me mimarisi: ziyaretçi CloudFront üzerinden S3’teki sayfaları açar, tarayıcı sayaç için Lambda ve DynamoDB’ye gider, GitHub Actions dosyaları S3 ile eşitler. Tam boy açılır."><img src="/img/bu-site-tr.png" width="2800" height="1560" alt="" loading="lazy" /></a><a href="/img/bu-site-en.png" lang="en" class="only-en" aria-label="egeuzun.me architecture: visitors open pages stored in S3 through CloudFront, the browser calls Lambda and DynamoDB for the counter, and GitHub Actions syncs files to S3. Opens full size."><img src="/img/bu-site-en.png" width="2800" height="1560" alt="" loading="lazy" /></a></div>
+            <div class="table-scroll"><a href="/img/bu-site-tr.png" lang="tr" class="only-tr" aria-label="egeuzun.me mimarisi: ziyaretçi CloudFront üzerinden S3’teki sayfaları açar, tarayıcı sayaç için Lambda ve DynamoDB’ye gider, GitHub Actions dosyaları S3 ile eşitler. Tam boy açılır."><img src="/img/bu-site-tr.png" width="2200" height="1450" alt="" loading="lazy" /></a><a href="/img/bu-site-en.png" lang="en" class="only-en" aria-label="egeuzun.me architecture: visitors open pages stored in S3 through CloudFront, the browser calls Lambda and DynamoDB for the counter, and GitHub Actions syncs files to S3. Opens full size."><img src="/img/bu-site-en.png" width="2200" height="1450" alt="" loading="lazy" /></a></div>
             <figcaption class="note" data-i18n="site.draw.cap">Tam boy açmak için çizime tıklayın.</figcaption>
           </figure>
+          <ol>
+            <li data-i18n="site.arch.p1"><strong>Sayfa açılışı.</strong> Ziyaretçi siteye HTTPS ile bağlanır. İsteği CloudFront karşılar: dosya önbelleğindeyse hemen verir, değilse İrlanda’daki S3’ten alır.</li>
+            <li data-i18n="site.arch.p2"><strong>Ziyaret sayacı.</strong> Ana sayfa açılınca tarayıcı, CloudFront’tan geçmeden doğrudan Lambda’yı çağırır. Lambda, DynamoDB’deki sayıyı artırıp geri döndürür.</li>
+            <li data-i18n="site.arch.p3"><strong>Yayınlama.</strong> <code>main</code> dalına push gelince GitHub Actions dosyaları S3’e kopyalar. CV depoda durmadığı için ayrı bir betikle yüklenir.</li>
+          </ol>
+          <p data-i18n="site.arch.why">Sürekli açık bir sunucu olmadığı için güncellenecek ya da çökecek bir makine de yok. Sayaç çalışmazsa sayfa yine açılır, yalnızca sayı görünmez.</p>
         </section>
 
         <section id="sayac">

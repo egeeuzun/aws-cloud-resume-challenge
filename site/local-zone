@@ -58,6 +58,7 @@
     <header class="page-head">
       <h1 data-i18n="lz.title">İstanbul Local Zone’da WooCommerce</h1>
       <p class="lead" data-i18n="lz.lead">Demo bir mağazayı, müşteri verisi Türkiye’de kalsın diye Frankfurt’tan İstanbul’a taşıdım.</p>
+      <p class="update" data-i18n="lz.update"><strong>Güncellenecek.</strong> AWS, RDS’i Aralık 2026’da <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-local-zones-istanbul-hanoi/" target="_blank" rel="noopener">İstanbul Local Zone’da açtı</a>. Bu sayfadaki kurulum ondan önce yapıldı ve veritabanını EC2’de çalıştırıyor. WordPress’in veritabanını İstanbul’daki RDS’e taşıyıp sayfayı yenileyeceğim.</p>
     </header>
 
     <div class="with-toc">
@@ -79,7 +80,7 @@
         <section id="neden">
           <h2 data-i18n="lz.toc1">Neden Local Zone</h2>
           <p data-i18n="lz.why.1">AWS’nin Türkiye’de tam bir bölgesi yok, ama İstanbul’da bir Local Zone’u var. Local Zone, bir AWS bölgesinin başka bir şehre yerleştirilmiş küçük bir parçası. İstanbul’daki (<code>eu-central-1-ist-1a</code>) Frankfurt bölgesine bağlı, ama sunucuları ve diskleri İstanbul’da.</p>
-          <p data-i18n="lz.why.2">Orada her servis yok. Sunucu (EC2), disk (EBS), yük dengeleyici (ALB), konteyner yönetimi (ECS) ve S3’ün farklı bir türü var. Yönetilen veritabanı (RDS), sunucusuz konteyner (Fargate), paylaşılan dosya sistemi (EFS) ve yönetilen önbellek (ElastiCache) yok. Mağazanın kullandığı eksik servislerin yerine kendi işlettiğim bir şey koymam gerekti.</p>
+          <p data-i18n="lz.why.2">Orada her servis yok. Kurulumu yaptığımda sunucu (EC2), disk (EBS), yük dengeleyici (ALB), konteyner yönetimi (ECS) ve S3’ün farklı bir türü vardı. Yönetilen veritabanı (RDS), sunucusuz konteyner (Fargate), paylaşılan dosya sistemi (EFS) ve yönetilen önbellek (ElastiCache) yoktu. Mağazanın kullandığı eksik servislerin yerine kendi işlettiğim bir şey koymam gerekti.</p>
           <p data-i18n="lz.why.3">Taşınan mağaza Yerel Market, bu proje için hazırladığım demo market. Müşterileri, siparişleri ve kimlik numaraları uydurma ama gerçeğine benziyor. Böylece kişisel verinin nereye gittiği izlenebiliyor.</p>
         </section>
 
@@ -136,7 +137,7 @@
               <th role="rowheader" scope="row" data-i18n="lz.t2.p">Veritabanı</th>
               <td role="cell" class="in-fra"><span class="cell-label" data-i18n="road.fra">Frankfurt</span><span data-i18n="lz.t2.f">RDS MariaDB</span></td>
               <td role="cell" class="in-ist"><span class="cell-label" data-i18n="road.ist">İstanbul</span><span data-i18n="lz.t2.i">EC2’de MariaDB, şifreli disk, zorunlu TLS</span></td>
-              <td role="cell" class="why" data-i18n="lz.t2.w">RDS orada sunulmuyor.</td>
+              <td role="cell" class="why" data-i18n="lz.t2.w">Kurulum sırasında RDS orada yoktu; Aralık 2026’da açıldı.</td>
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row" data-i18n="lz.t3.p">Yedekler</th>
