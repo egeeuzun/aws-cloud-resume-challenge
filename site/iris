@@ -1,225 +1,167 @@
 <!DOCTYPE html>
 <html lang="tr">
-
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title data-i18n-title="iris.meta.title">Iris Veri Seti Analizi ve Görselleştirme</title>
-  <meta name="description" content="Iris veri seti üzerinde keşifsel analiz, Plotly görselleştirme ve KNN modelleme." />
-  <span data-i18n-meta-desc="iris.meta.description" hidden></span>
-  <link rel="icon" type="image/png" href="/favicon.png" />
+  <title data-i18n="iris.meta.title">Iris veri seti analizi | Ege Uzun</title>
+  <meta name="description" content="Iris veri seti üzerinde keşifsel analiz, etkileşimli grafikler ve KNN modeli." data-i18n-content="iris.meta.description" />
+  <link rel="canonical" href="https://egeuzun.me/iris" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://egeuzun.me/iris" />
+  <meta property="og:title" content="Iris veri seti analizi | Ege Uzun" data-i18n-content="iris.meta.title" />
+  <meta property="og:description" content="Iris veri seti üzerinde keşifsel analiz, etkileşimli grafikler ve KNN modeli." data-i18n-content="iris.meta.description" />
 
+  <!-- Tema: varsayılan açık, kullanıcının seçimi hatırlanır -->
   <script>
     (function () {
-      var t = localStorage.getItem('theme');
-      if (t !== 'dark' && t !== 'light') t = 'light';
-      document.documentElement.setAttribute('data-theme', t);
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
     })();
   </script>
 
-  <link rel="stylesheet" href="styles.css" />
-  <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist@2.35.2/plotly.min.js"></script>
-  <script defer src="i18n.js"></script>
-  <script defer src="iris.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,400..900;1,400&family=Overpass+Mono:wght@400..600&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <script defer src="https://cdn.jsdelivr.net/npm/plotly.js-cartesian-dist-min@2.35.2/plotly-cartesian.min.js"></script>
+  <script defer src="/i18n.js"></script>
+  <script defer src="/script.js"></script>
+  <script defer src="/iris.js"></script>
 </head>
-
 <body>
+  <a class="skip" href="#icerik" data-i18n="skip">İçeriğe geç</a>
 
-  <div class="container">
-    <header>
+  <header class="site-header">
+    <div class="wrap">
       <a class="brand" href="/">Ege Uzun</a>
-
-      <button class="nav-toggle" id="navToggle" aria-label="Menüyü aç/kapat" data-i18n-aria="aria.navToggle"
-        type="button">
-        <svg class="icon-hamburger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round">
-          <line x1="3" y1="6" x2="21" y2="6" />
-          <line x1="3" y1="12" x2="21" y2="12" />
-          <line x1="3" y1="18" x2="21" y2="18" />
-        </svg>
-        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round">
-          <line x1="18" y1="6" x2="6" y2="18" />
-          <line x1="6" y1="6" x2="18" y2="18" />
-        </svg>
-      </button>
-
-      <nav class="nav" id="main-nav">
-        <a href="/" data-i18n="nav.home">Ana Sayfa</a>
-        <a href="/#projeler" data-i18n="nav.projects">Projeler</a>
-        <a href="/assets/Ege_Uzun_CV.pdf" target="_blank" data-i18n="nav.cv">CV</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="main-nav" data-i18n="nav.menu">Menü</button>
+      <nav class="nav" id="main-nav" aria-label="Ana menü" data-i18n-aria="aria.nav">
+        <a href="/local-zone" data-i18n="nav.lz">İstanbul Local Zone</a>
+        <a href="/projeler" data-i18n="nav.projects">Projeler</a>
+        <a href="/bu-site" data-i18n="nav.site">Bu site</a>
+        <a href="/assets/Ege_Uzun_CV.pdf" target="_blank" rel="noopener" data-i18n="nav.cv">CV</a>
         <a href="/#iletisim" data-i18n="nav.contact">İletişim</a>
-
-        <!-- Social icons -->
-        <a href="https://github.com/egeeuzun" target="_blank" rel="noopener" class="social-icon" aria-label="GitHub">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path
-              d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-          </svg>
-        </a>
-        <a href="https://www.linkedin.com/in/egeeuzun" target="_blank" rel="noopener" class="social-icon"
-          aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path
-              d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-          </svg>
-        </a>
-
-        <!-- Language Toggle -->
-        <button id="langToggle" class="lang-toggle" aria-label="Switch to English" type="button">
-          <span class="flag-tr">TR</span>
-          <span class="flag-en">EN</span>
-        </button>
-
-        <button id="themeToggle" class="theme-toggle" aria-label="Tema değiştir" data-i18n-aria="aria.themeToggle"
-          type="button">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="5" />
-            <line x1="12" y1="1" x2="12" y2="3" />
-            <line x1="12" y1="21" x2="12" y2="23" />
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-            <line x1="1" y1="12" x2="3" y2="12" />
-            <line x1="21" y1="12" x2="23" y2="12" />
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-          </svg>
-        </button>
       </nav>
+      <div class="tools">
+        <button class="tool" id="langToggle" type="button" lang="en" aria-label="EN, switch to English">EN</button>
+        <button class="tool" id="themeToggle" type="button" aria-pressed="false" aria-label="Koyu temayı aç ya da kapat" data-i18n-aria="aria.themeToggle">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor" /></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="icerik" class="wrap" tabindex="-1">
+    <header class="page-head">
+      <h1 data-i18n="iris.title">Iris veri seti analizi</h1>
+      <p class="lead" data-i18n="iris.desc">Üç iris türünden (setosa, versicolor, virginica) ellişer çiçeğin çanak ve taç yaprak ölçümleri. Setosa diğerlerinden kolayca ayrılıyor; öteki ikisi birbirine karışıyor.</p>
     </header>
 
-    <main>
-      <section class="page-hero">
-        <h1 data-i18n="iris.title">Iris Veri Seti Analizi ve Görselleştirme</h1>
-        <p data-i18n="iris.desc">
-          Iris veri seti; üç iris türü (setosa, versicolor, virginica) için
-          sepal/petal uzunluk ve genişlik ölçümlerini içerir.
-        </p>
-      </section>
+    <div class="with-toc">
+      <nav class="toc" aria-label="Bu sayfadaki bölümler" data-i18n-aria="aria.toc">
+        <p data-i18n="toc.title">Bu sayfada</p>
+        <ul>
+          <li><a href="#veri" data-i18n="iris.data.title">Veri</a></li>
+          <li><a href="#gorsel" data-i18n="iris.charts.title">Grafikler</a></li>
+          <li><a href="#model" data-i18n="iris.model.title">Sınıflandırma</a></li>
+        </ul>
+      </nav>
+      <div class="prose">
+        <section id="veri">
+          <h2 data-i18n="iris.data.title">Veri</h2>
+          <p data-i18n="iris.data.desc">Ölçümler santimetre cinsinden ve sayfa açılırken <a href="/data/iris.csv" download>iris.csv</a> dosyasından okunuyor.</p>
+          <h3 id="summary-title" data-i18n="iris.summary">Özet istatistikler</h3>
+          <div id="summary" class="table-scroll" role="region" tabindex="0" aria-labelledby="summary-title"></div>
+          <h3 id="preview-title" data-i18n="iris.data.rows">İlk 10 satır</h3>
+          <div id="preview" class="table-scroll" role="region" tabindex="0" aria-labelledby="preview-title"></div>
+        </section>
 
-      <section class="content-section" id="veri">
-        <h2 data-i18n="iris.data.title">Veri Yükleme ve Keşif</h2>
-        <p data-i18n="iris.data.desc">Sayfa, yerel <code>data/iris.csv</code> dosyasını otomatik yükler.</p>
-        <div id="summary" class="data-card"></div>
-        <h3 data-i18n="iris.data.rows">İlk Satırlar</h3>
-        <div id="preview" class="data-card"></div>
-      </section>
+        <section id="gorsel">
+          <h2 data-i18n="iris.charts.title">Grafikler</h2>
+          <p id="charts-note" data-i18n="iris.charts.desc">Türleri en net ayıran ölçüm taç yaprak. Bir türü gizlemek için açıklamadaki adına tıklayın.</p>
+          <div class="charts">
+            <figure><h3 data-i18n="iris.vs2">Taç yaprak: uzunluk ve genişlik</h3><div class="chart" id="scatterPetal"></div></figure>
+            <figure><h3 data-i18n="iris.vs1">Çanak yaprak: uzunluk ve genişlik</h3><div class="chart" id="scatterSepal"></div></figure>
+            <figure><h3 data-i18n="iris.sl">Çanak yaprak uzunluğu</h3><div class="chart" id="histSepLen"></div></figure>
+            <figure><h3 data-i18n="iris.sw">Çanak yaprak genişliği</h3><div class="chart" id="histSepWid"></div></figure>
+          </div>
+        </section>
 
-      <section class="content-section" id="gorsel">
-        <h2 data-i18n="iris.charts.title">Görselleştirmeler</h2>
-        <div class="chart-container" id="histSepLen" style="height:360px;"></div>
-        <div class="chart-container" id="histSepWid" style="height:360px;"></div>
-        <div class="chart-container" id="scatterSepal" style="height:420px;"></div>
-        <div class="chart-container" id="scatterPetal" style="height:420px;"></div>
-      </section>
-
-      <section class="content-section" id="model">
-        <h2 data-i18n="iris.model.title">Python ile Modelleme (KNN)</h2>
-        <p data-i18n="iris.model.desc">
-          Aşağıda KNN sınıflandırıcı ile örnek eğitim-değerlendirme akışı yer alır.
-          İndirilebilir Jupyter defteri de mevcuttur.
-        </p>
-        <pre>import pandas as pd
-import seaborn as sns
-import matplotlib.pyplot as plt
+        <section id="model">
+          <h2 data-i18n="iris.model.title">Sınıflandırma</h2>
+          <p data-i18n="iris.model.desc">Defterde üç model, verinin %70’iyle eğitilip kalan 45 çiçekle denendi. Test kümesi küçük olduğu için tek bir çiçek sonucu yaklaşık 2 puan değiştirir.</p>
+          <table class="numbers">
+            <thead><tr><th scope="col" data-i18n="iris.model.name">Model</th><th scope="col" data-i18n="iris.model.acc">Doğruluk (%)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-i18n="iris.model.lr">Lojistik regresyon</th><td data-num="100" data-digits="1">100,0</td></tr>
+              <tr><th scope="row" data-i18n="iris.model.knn">KNN (5 komşu)</th><td data-num="97.8" data-digits="1">97,8</td></tr>
+              <tr><th scope="row" data-i18n="iris.model.dt">Karar ağacı</th><td data-num="97.8" data-digits="1">97,8</td></tr>
+            </tbody>
+          </table>
+          <p class="links"><a href="/notebooks/Iris_Dataset_Analysis.ipynb" download data-i18n="iris.download.notebook">Analiz defterini indir</a><a href="https://colab.research.google.com/drive/1XQ9q_yxBGRdb92kAs7ATyzNZxcoe79ih?usp=sharing" target="_blank" rel="noopener" data-i18n="iris.download.colab">Colab’da aç</a></p>
+          <h3 data-i18n="iris.code.title">KNN örneği</h3>
+          <pre tabindex="0"><code>import pandas as pd
+from sklearn.metrics import classification_report
 from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import StandardScaler
 from sklearn.neighbors import KNeighborsClassifier
-from sklearn.metrics import classification_report, confusion_matrix
+from sklearn.preprocessing import StandardScaler
 
-# Veri setini yükle (repo içinden)
-df = pd.read_csv('../site/data/iris.csv')
+<span data-i18n="iris.code.1"># Veri setini yükle</span>
+df = pd.read_csv('iris.csv')
 
-# Özellik/etiket ayır
+<span data-i18n="iris.code.2"># Özellikleri ve etiketi ayır</span>
 X = df.drop('species', axis=1)
 y = df['species']
 
-# Eğitim/test böl
+<span data-i18n="iris.code.3"># Eğitim ve test kümelerine böl</span>
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.30, random_state=42, stratify=y
 )
 
-# Standartlaştır
+<span data-i18n="iris.code.4"># Ölçekle</span>
 scaler = StandardScaler()
 X_train = scaler.fit_transform(X_train)
 X_test = scaler.transform(X_test)
 
-# KNN eğit
+<span data-i18n="iris.code.5"># Eğit ve değerlendir</span>
 knn = KNeighborsClassifier(n_neighbors=5)
 knn.fit(X_train, y_train)
-
-# Değerlendir
-y_pred = knn.predict(X_test)
-print(confusion_matrix(y_test, y_pred))
-print(classification_report(y_test, y_pred))</pre>
-        <div class="action-links">
-          <a href="notebooks/Iris_Dataset_Analysis.ipynb" download data-i18n="iris.download.notebook">Jupyter Notebook'u
-            indir</a>
-          <span class="separator">·</span>
-          <a href="https://colab.research.google.com/drive/1XQ9q_yxBGRdb92kAs7ATyzNZxcoe79ih?usp=sharing"
-            target="_blank" rel="noopener" data-i18n="iris.download.colab">Colab'da aç</a>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="footer-left">
-        <span>&copy;
-          <script>document.write(new Date().getFullYear())</script> Ege Uzun
-        </span>
+print(classification_report(y_test, knn.predict(X_test)))</code></pre>
+          <p class="links"><a href="/notebooks/iris_knn.ipynb" download data-i18n="iris.download.knn">KNN defterini indir</a></p>
+        </section>
       </div>
-      <div class="footer-nav">
-        <a href="/" data-i18n="footer.home">Ana Sayfa</a>
-        <a href="/#projeler" data-i18n="footer.projects">Projeler</a>
-        <a href="/#iletisim" data-i18n="footer.contact">İletişim</a>
-        <a href="https://github.com/egeeuzun" target="_blank" rel="noopener" class="social-icon" aria-label="GitHub">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path
-              d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-          </svg>
-        </a>
-        <a href="https://www.linkedin.com/in/egeeuzun" target="_blank" rel="noopener" class="social-icon"
-          aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path
-              d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-          </svg>
-        </a>
-        <a href="https://sss.egeuzun.me" target="_blank" rel="noopener" data-i18n="footer.faq">SSS</a>
-      </div>
-    </footer>
-  </div>
+    </div>
+  </main>
 
-  <script>
-    var toggle = document.getElementById('themeToggle');
-    if (toggle) {
-      toggle.addEventListener('click', function () {
-        var current = document.documentElement.getAttribute('data-theme') || 'light';
-        var next = current === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', next);
-        localStorage.setItem('theme', next);
-      });
-    }
-    var navBtn = document.getElementById('navToggle');
-    var nav = document.getElementById('main-nav');
-    if (navBtn && nav) {
-      navBtn.addEventListener('click', function () {
-        navBtn.classList.toggle('open');
-        nav.classList.toggle('open');
-      });
-      nav.querySelectorAll('a').forEach(function (link) {
-        link.addEventListener('click', function () {
-          navBtn.classList.remove('open');
-          nav.classList.remove('open');
-        });
-      });
-    }
-  </script>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-name">Ege Uzun<br /><span>&copy; <span id="year">2026</span></span></p>
+      <nav aria-labelledby="footer-pages">
+        <h2 id="footer-pages" data-i18n="footer.pages">Sayfalar</h2>
+        <ul>
+          <li><a href="/" data-i18n="footer.home">Ana sayfa</a></li>
+          <li><a href="/local-zone" data-i18n="nav.lz">İstanbul Local Zone</a></li>
+          <li><a href="/projeler" data-i18n="nav.projects">Projeler</a></li>
+          <li><a href="/bu-site" data-i18n="nav.site">Bu site</a></li>
+          <li><a href="/site-haritasi" data-i18n="footer.map">Site haritası</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-links">
+        <h2 id="footer-links" data-i18n="footer.links">Bağlantılar</h2>
+        <ul>
+          <li><a href="mailto:info@egeuzun.me">info@egeuzun.me</a></li>
+          <li><a href="https://github.com/egeeuzun" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/egeeuzun" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="/assets/Ege_Uzun_CV.pdf" target="_blank" rel="noopener" data-i18n="nav.cv">CV</a></li>
+          <li><a href="https://sss.egeuzun.me" target="_blank" rel="noopener" data-i18n="footer.faq">SSS</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
 </body>
-
 </html>

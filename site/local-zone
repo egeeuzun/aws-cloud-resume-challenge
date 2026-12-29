@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n="lz.meta.title">İstanbul Local Zone’da WooCommerce | Ege Uzun</title>
+  <meta name="description" content="Bir WooCommerce mağazasını Frankfurt’tan AWS İstanbul Local Zone’a taşımak: mimari, hız ölçümleri ve veri yerelliği denetimi." data-i18n-content="lz.meta.description" />
+  <link rel="canonical" href="https://egeuzun.me/local-zone" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://egeuzun.me/local-zone" />
+  <meta property="og:title" content="İstanbul Local Zone’da WooCommerce | Ege Uzun" data-i18n-content="lz.meta.title" />
+  <meta property="og:description" content="Bir WooCommerce mağazasını Frankfurt’tan AWS İstanbul Local Zone’a taşımak: mimari, hız ölçümleri ve veri yerelliği denetimi." data-i18n-content="lz.meta.description" />
+
+  <!-- Tema: varsayılan açık, kullanıcının seçimi hatırlanır -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,400..900;1,400&family=Overpass+Mono:wght@400..600&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <script defer src="/i18n.js"></script>
+  <script defer src="/script.js"></script>
+</head>
+<body>
+  <a class="skip" href="#icerik" data-i18n="skip">İçeriğe geç</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">Ege Uzun</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="main-nav" data-i18n="nav.menu">Menü</button>
+      <nav class="nav" id="main-nav" aria-label="Ana menü" data-i18n-aria="aria.nav">
+        <a href="/local-zone" aria-current="page" data-i18n="nav.lz">İstanbul Local Zone</a>
+        <a href="/projeler" data-i18n="nav.projects">Projeler</a>
+        <a href="/bu-site" data-i18n="nav.site">Bu site</a>
+        <a href="/assets/Ege_Uzun_CV.pdf" target="_blank" rel="noopener" data-i18n="nav.cv">CV</a>
+        <a href="/#iletisim" data-i18n="nav.contact">İletişim</a>
+      </nav>
+      <div class="tools">
+        <button class="tool" id="langToggle" type="button" lang="en" aria-label="EN, switch to English">EN</button>
+        <button class="tool" id="themeToggle" type="button" aria-pressed="false" aria-label="Koyu temayı aç ya da kapat" data-i18n-aria="aria.themeToggle">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor" /></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="icerik" class="wrap" tabindex="-1">
+    <header class="page-head">
+      <h1 data-i18n="lz.title">Bir mağazayı Frankfurt’tan İstanbul’a taşımak</h1>
+      <p class="lead" data-i18n="lz.lead">Amaç müşteri verisini Türkiye’de tutmaktı. Sunucuları taşımak bunun yalnızca ilk yarısı; ikinci yarısı, verinin başka yollardan dışarı çıkmadığını göstermek.</p>
+    </header>
+
+    <div class="with-toc">
+      <nav class="toc" aria-label="Bu sayfadaki bölümler" data-i18n-aria="aria.toc">
+        <p data-i18n="toc.title">Bu sayfada</p>
+        <ul>
+          <li><a href="#neden" data-i18n="lz.toc1">Neden Local Zone</a></li>
+          <li><a href="#degisen" data-i18n="lz.toc2">Ne değişti</a></li>
+          <li><a href="#hiz" data-i18n="lz.toc3">Hız</a></li>
+          <li><a href="#denetim" data-i18n="lz.toc4">Denetim</a></li>
+          <li><a href="#bedel" data-i18n="lz.toc5">Bedeli</a></li>
+          <li><a href="#depolar" data-i18n="lz.toc6">Depolar</a></li>
+        </ul>
+      </nav>
+      <div class="prose">
+        <section id="neden">
+          <h2 data-i18n="lz.toc1">Neden Local Zone</h2>
+          <p data-i18n="lz.why.1">Local Zone, bir AWS bölgesinin başka bir şehre yerleştirilmiş küçük bir parçası. İstanbul’daki (<code>eu-central-1-ist-1a</code>) Frankfurt bölgesine bağlı, ama sunucuları ve diskleri İstanbul’da.</p>
+          <p data-i18n="lz.why.2">Orada her servis yok. EC2, EBS, S3, yük dengeleyici ve ECS var; RDS, Fargate, EFS ve ElastiCache yok. Eksik olan her servisin yerine kendi işlettiğim bir şey koymam gerekti.</p>
+          <p data-i18n="lz.why.3">Taşınan mağaza Yerel Market, bu proje için hazırladığım demo market. Müşterileri, siparişleri ve kimlik numaraları uydurma ama gerçeğine benziyor. Böylece kişisel verinin nereye gittiği izlenebiliyor.</p>
+        </section>
+
+        <section id="degisen">
+          <h2 data-i18n="lz.toc2">Ne değişti</h2>
+          <p data-i18n="lz.change.intro">Aynı mağaza iki ortama da aynı imajla kuruluyor. Fark yalnızca yerden ve platformdan geliyor. İki ortamın da önünde CloudFront ve WAF var.</p>
+          <table class="compare" role="table">
+            <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col" data-i18n="lz.t.part">Parça</th>
+              <th role="columnheader" scope="col"><span class="plate plate-fra" data-i18n="road.fra">Frankfurt</span></th>
+              <th role="columnheader" scope="col"><span class="plate plate-ist" data-i18n="road.ist">İstanbul</span></th>
+              <th role="columnheader" scope="col" data-i18n="lz.t.why">Neden</th>
+            </tr>
+            </thead>
+            <tbody role="rowgroup">
+            <tr role="row">
+              <th role="rowheader" scope="row" data-i18n="lz.t1.p">Sunucular</th>
+              <td role="cell" class="in-fra"><span class="cell-label" data-i18n="road.fra">Frankfurt</span><span data-i18n="lz.t1.f">ECS, Fargate</span></td>
+              <td role="cell" class="in-ist"><span class="cell-label" data-i18n="road.ist">İstanbul</span><span data-i18n="lz.t1.i">ECS, EC2 (C7i / M7i)</span></td>
+              <td role="cell" class="why" data-i18n="lz.t1.w">Fargate Local Zone’da çalışmıyor. Sunucuları güncellemek artık bana düşüyor.</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row" data-i18n="lz.t2.p">Veritabanı</th>
+              <td role="cell" class="in-fra"><span class="cell-label" data-i18n="road.fra">Frankfurt</span><span data-i18n="lz.t2.f">RDS MariaDB</span></td>
+              <td role="cell" class="in-ist"><span class="cell-label" data-i18n="road.ist">İstanbul</span><span data-i18n="lz.t2.i">EC2’de MariaDB 11.8, şifreli EBS, zorunlu TLS</span></td>
+              <td role="cell" class="why" data-i18n="lz.t2.w">RDS orada sunulmuyor.</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row" data-i18n="lz.t3.p">Yedekler</th>
+              <td role="cell" class="in-fra"><span class="cell-label" data-i18n="road.fra">Frankfurt</span><span data-i18n="lz.t3.f">RDS yedekleri ve AWS Backup</span></td>
+              <td role="cell" class="in-ist"><span class="cell-label" data-i18n="road.ist">İstanbul</span><span data-i18n="lz.t3.i">Her gece EBS snapshot, zone içinde, son 7 kopya</span></td>
+              <td role="cell" class="why" data-i18n="lz.t3.w">Normal bir snapshot Frankfurt’a yazılırdı. Yedeğin de İstanbul’da kalması gerekiyor.</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row" data-i18n="lz.t4.p">Yük dengeleyici</th>
+              <td role="cell" class="in-fra"><span class="cell-label" data-i18n="road.fra">Frankfurt</span><span data-i18n="lz.t4.f">ALB, iki erişilebilirlik alanında</span></td>
+              <td role="cell" class="in-ist"><span class="cell-label" data-i18n="road.ist">İstanbul</span><span data-i18n="lz.t4.i">Zone’un kendi ALB’si</span></td>
+              <td role="cell" class="why" data-i18n="lz.t4.w">Bir ALB, normal alt ağlarla Local Zone alt ağlarını birlikte kullanamıyor.</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row" data-i18n="lz.t5.p">Ürün görselleri</th>
+              <td role="cell" class="in-fra"><span class="cell-label" data-i18n="road.fra">Frankfurt</span><span data-i18n="lz.t5.f">S3</span></td>
+              <td role="cell" class="in-fra"><span class="cell-label" data-i18n="road.ist">İstanbul</span><span data-i18n="lz.t5.i">Hâlâ Frankfurt’taki S3</span></td>
+              <td role="cell" class="why" data-i18n="lz.t5.w">Ürün fotoğrafı kişisel veri değil. Zone’daki S3 farklı bir bucket türü ve medya eklentisiyle henüz denenmedi.</td>
+            </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="hiz">
+          <h2 data-i18n="lz.toc3">Hız</h2>
+          <figure>
+            <h3 data-i18n="lz.speed.fig">Sipariş verme süresi</h3>
+            <dl class="bars">
+              <div><dt data-i18n="road.fra">Frankfurt</dt><dd class="bar-fra"><span class="bar" style="width:100%"></span><strong>1045 ms</strong></dd></div>
+              <div><dt data-i18n="road.ist">İstanbul</dt><dd class="bar-ist"><span class="bar" style="width:50.6%"></span><strong>529 ms</strong></dd></div>
+            </dl>
+            <figcaption class="note" data-i18n="lz.speed.cap">Türkiye’den k6 ile ölçüldü. Kısa olan daha iyi.</figcaption>
+          </figure>
+          <p data-i18n="lz.speed.text">Sipariş verme yaklaşık yarı süreye indi. Diğer dinamik sayfalarla birlikte kazanç %37 ile %67 arasında.</p>
+          <p data-i18n="lz.speed.text2">Her sayfa hızlanmıyor. CloudFront önbellekteki sayfaları zaten İstanbul’dan sunuyordu. Kazanç, önbelleğe alınamayan sayfalarda: sepet, ödeme, hesabım ve yönetim paneli.</p>
+        </section>
+
+        <section id="denetim">
+          <h2 data-i18n="lz.toc4">Denetim</h2>
+          <p data-i18n="lz.audit.1">Veri beklenmedik yollardan sızar: Frankfurt’taki loglara düşen IP adresleri, geride kalan eski snapshot’lar, dış servis çağıran eklentiler. Residency Guard hesabı salt okunur tarar ve her bulguyu üç durumdan birine koyar.</p>
+          <p data-i18n="lz.audit.2">İlk sürümü bilerek en basit haliyle kurdum, sonra denetimin bulduklarını düzelttim.</p>
+          <figure>
+          <div class="audit">
+          <div class="audit-run">
+            <h3 data-i18n="lz.audit.first">İlk denetim</h3>
+            <ul class="findings">
+            <li class="st-fail"><span class="squares" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span><strong>12</strong> <span data-i18n="lz.audit.fail">Türkiye dışında</span></span></li>
+            <li class="st-warn"><span class="squares" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><strong>4</strong> <span data-i18n="lz.audit.warn">Elle bakılmalı</span></span></li>
+            <li class="st-pass"><span class="squares" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span><strong>14</strong> <span data-i18n="lz.audit.pass">Uygun</span></span></li>
+            </ul>
+          </div>
+          <div class="audit-run">
+            <h3 data-i18n="lz.audit.last">Düzeltmelerden sonra</h3>
+            <ul class="findings">
+            <li class="st-fail"><span class="squares" aria-hidden="true"><i></i></span><span><strong>1</strong> <span data-i18n="lz.audit.fail">Türkiye dışında</span></span></li>
+            <li class="st-warn"><span class="squares" aria-hidden="true"><i></i></span><span><strong>1</strong> <span data-i18n="lz.audit.warn">Elle bakılmalı</span></span></li>
+            <li class="st-pass"><span class="squares" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span><strong>15</strong> <span data-i18n="lz.audit.pass">Uygun</span></span></li>
+            </ul>
+          </div>
+          </div>
+          <figcaption class="note" data-i18n="lz.audit.cap">Her işaret bir bulgu. Kalan tek ihlal, zone’un Frankfurt üzerinden geçen internet çıkışı. İki rapordaki toplam bulgu sayısı aynı değil (30 ve 17).</figcaption>
+          </figure>
+          <h3 data-i18n="lz.rules">Denetimin 9 kuralı</h3>
+          <ol class="rules">
+          <li data-i18n="lz.rg1">Uygulama loglarında IP, e-posta ya da TCKN var mı, log nerede duruyor</li>
+          <li data-i18n="lz.rg2">ECS Exec oturum kayıtlarının yazıldığı yer</li>
+          <li data-i18n="lz.rg3">Zone’un internete ve AWS API’lerine çıkış yolu</li>
+          <li data-i18n="lz.rg4">Uygulamanın çağırdığı dış servisler, DNS sorgularından</li>
+          <li data-i18n="lz.rg5">Türkiye’de kalmalı diye etiketlenmiş kaynakların gerçek konumu</li>
+          <li data-i18n="lz.rg6">Etiketsiz kopyalar: EBS ve RDS snapshot’ları, AWS Backup kayıtları</li>
+          <li data-i18n="lz.rg7">İsteği işleyen ECS task’larının çalıştığı yer</li>
+          <li data-i18n="lz.rg8">Yedek politikasının hedefi ve bölgeler arası kopyası</li>
+          <li data-i18n="lz.rg9">Denetimin kendi verisinin yeri ve saklama süresi</li>
+          </ol>
+          <p class="note" data-i18n="lz.legal">Bu bir hukuki görüş değil ve KVKK uyumu iddia etmiyor. İddia daha dar: kişisel veriyi tutan kaynaklar Türkiye’de ve bunu otomatik bir denetim kontrol ediyor.</p>
+        </section>
+
+        <section id="bedel">
+          <h2 data-i18n="lz.toc5">Bedeli</h2>
+          <ul>
+            <li data-i18n="lz.cost.1"><strong>Tek lokasyon.</strong> Local Zone tek bir tesis. O durursa mağaza da durur; veritabanı da tek sunucu.</li>
+            <li data-i18n="lz.cost.2"><strong>Daha çok iş.</strong> Yönetilen veritabanı ve Fargate yok. Sunucuların güncellenmesi, yedeklerin denenmesi gerekiyor.</li>
+            <li data-i18n="lz.cost.3"><strong>Frankfurt’ta kalanlar.</strong> NAT gateway, ürün görselleri, imaj deposu, sırlar, Terraform state ve AWS’nin yönetim API’leri.</li>
+          </ul>
+        </section>
+
+        <section id="depolar">
+          <h2 data-i18n="lz.toc6">Depolar</h2>
+          <ul class="rows">
+            <li><h3><a href="https://github.com/egeeuzun/woocommerce-istanbul-local-zone" target="_blank" rel="noopener" data-i18n="index.infra.name">woocommerce-istanbul-local-zone</a></h3><p data-i18n="index.infra.desc">WooCommerce mağazasını Frankfurt’a ve İstanbul Local Zone’a kuran Terraform modülleri: ağ, yük dengeleyici, ECS, veritabanı, CDN, yedek ve denetim rolü.</p></li>
+            <li><h3><a href="https://github.com/egeeuzun/wordpress-shop-demo" target="_blank" rel="noopener" data-i18n="index.image.name">wordpress-shop-demo</a></h3><p data-i18n="index.image.desc">ECS için paketlenmiş demo market. 86 ürün, 150 müşteri, yaklaşık 330 sipariş ve 200 yorumla kendini doldurur. Üst barı, isteğin hangi CloudFront noktasından geçtiğini canlı gösterir.</p></li>
+            <li><h3><a href="https://github.com/egeeuzun/residency-guard" target="_blank" rel="noopener" data-i18n="index.guard.name">residency-guard</a></h3><p data-i18n="index.guard.desc">Bir AWS hesabını tarayıp kişisel veri taşıyan her kaynağın nerede durduğunu raporlar. Hesapta hiçbir şeyi değiştirmez.</p></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-name">Ege Uzun<br /><span>&copy; <span id="year">2026</span></span></p>
+      <nav aria-labelledby="footer-pages">
+        <h2 id="footer-pages" data-i18n="footer.pages">Sayfalar</h2>
+        <ul>
+          <li><a href="/" data-i18n="footer.home">Ana sayfa</a></li>
+          <li><a href="/local-zone" data-i18n="nav.lz">İstanbul Local Zone</a></li>
+          <li><a href="/projeler" data-i18n="nav.projects">Projeler</a></li>
+          <li><a href="/bu-site" data-i18n="nav.site">Bu site</a></li>
+          <li><a href="/site-haritasi" data-i18n="footer.map">Site haritası</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-links">
+        <h2 id="footer-links" data-i18n="footer.links">Bağlantılar</h2>
+        <ul>
+          <li><a href="mailto:info@egeuzun.me">info@egeuzun.me</a></li>
+          <li><a href="https://github.com/egeeuzun" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/egeeuzun" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="/assets/Ege_Uzun_CV.pdf" target="_blank" rel="noopener" data-i18n="nav.cv">CV</a></li>
+          <li><a href="https://sss.egeuzun.me" target="_blank" rel="noopener" data-i18n="footer.faq">SSS</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

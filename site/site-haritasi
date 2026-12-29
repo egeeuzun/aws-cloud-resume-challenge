@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n="map.meta.title">Site haritası | Ege Uzun</title>
+  <meta name="description" content="egeuzun.me’deki tüm sayfalar ve bölümleri." data-i18n-content="map.meta.description" />
+  <link rel="canonical" href="https://egeuzun.me/site-haritasi" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://egeuzun.me/site-haritasi" />
+  <meta property="og:title" content="Site haritası | Ege Uzun" data-i18n-content="map.meta.title" />
+  <meta property="og:description" content="egeuzun.me’deki tüm sayfalar ve bölümleri." data-i18n-content="map.meta.description" />
+
+  <!-- Tema: varsayılan açık, kullanıcının seçimi hatırlanır -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,400..900;1,400&family=Overpass+Mono:wght@400..600&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <script defer src="/i18n.js"></script>
+  <script defer src="/script.js"></script>
+</head>
+<body>
+  <a class="skip" href="#icerik" data-i18n="skip">İçeriğe geç</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">Ege Uzun</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="main-nav" data-i18n="nav.menu">Menü</button>
+      <nav class="nav" id="main-nav" aria-label="Ana menü" data-i18n-aria="aria.nav">
+        <a href="/local-zone" data-i18n="nav.lz">İstanbul Local Zone</a>
+        <a href="/projeler" data-i18n="nav.projects">Projeler</a>
+        <a href="/bu-site" data-i18n="nav.site">Bu site</a>
+        <a href="/assets/Ege_Uzun_CV.pdf" target="_blank" rel="noopener" data-i18n="nav.cv">CV</a>
+        <a href="/#iletisim" data-i18n="nav.contact">İletişim</a>
+      </nav>
+      <div class="tools">
+        <button class="tool" id="langToggle" type="button" lang="en" aria-label="EN, switch to English">EN</button>
+        <button class="tool" id="themeToggle" type="button" aria-pressed="false" aria-label="Koyu temayı aç ya da kapat" data-i18n-aria="aria.themeToggle">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor" /></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="icerik" class="wrap" tabindex="-1">
+    <header class="page-head">
+      <h1 data-i18n="map.title">Site haritası</h1>
+    </header>
+    <ul class="sitemap rows">
+      <li>
+        <h2><a href="/" data-i18n="footer.home">Ana sayfa</a></h2>
+        <div>
+          <p data-i18n="map.home.d">Kim olduğum, taşıma figürü, seçilmiş projeler ve iletişim.</p>
+          <ul><li><a href="/#mesafe" data-i18n="road.title">Mağazanın hangi parçası nerede duruyor?</a></li><li><a href="/#projeler" data-i18n="nav.projects">Projeler</a></li><li><a href="/#iletisim" data-i18n="nav.contact">İletişim</a></li></ul>
+        </div>
+      </li>
+      <li>
+        <h2><a href="/local-zone" data-i18n="nav.lz">İstanbul Local Zone</a></h2>
+        <div>
+          <p data-i18n="map.lz.d">Mağazanın Frankfurt’tan İstanbul’a taşınması.</p>
+          <ul><li><a href="/local-zone#neden" data-i18n="lz.toc1">Neden Local Zone</a></li><li><a href="/local-zone#degisen" data-i18n="lz.toc2">Ne değişti</a></li><li><a href="/local-zone#hiz" data-i18n="lz.toc3">Hız</a></li><li><a href="/local-zone#denetim" data-i18n="lz.toc4">Denetim</a></li><li><a href="/local-zone#bedel" data-i18n="lz.toc5">Bedeli</a></li><li><a href="/local-zone#depolar" data-i18n="lz.toc6">Depolar</a></li></ul>
+        </div>
+      </li>
+      <li>
+        <h2><a href="/projeler" data-i18n="nav.projects">Projeler</a></h2>
+        <div>
+          <p data-i18n="map.projects.d">Bütün projeler, kullanılan araçlar ve depo bağlantıları.</p>
+          <ul><li><a href="/projeler#bulut" data-i18n="index.g1">Bulut altyapısı</a></li><li><a href="/projeler#otomasyon" data-i18n="index.g2">Otomasyon</a></li><li><a href="/projeler#veri" data-i18n="index.g3">Veri ve uygulama</a></li></ul>
+        </div>
+      </li>
+      <li>
+        <h2><a href="/auto-m365-user-add" data-i18n="project.m365.name">Auto-M365-User-Add</a></h2>
+        <div>
+          <p data-i18n="project.m365.desc">Microsoft Graph API ile Microsoft 365 kullanıcısı açan ve lisans atayan Python betiği.</p>
+        </div>
+      </li>
+      <li>
+        <h2><a href="/iris" data-i18n="project.iris.name">Iris veri seti analizi</a></h2>
+        <div>
+          <p data-i18n="project.iris.desc">150 çiçek ölçümü üzerinde keşifsel analiz, etkileşimli grafikler ve KNN sınıflandırması.</p>
+        </div>
+      </li>
+      <li>
+        <h2><a href="/bu-site" data-i18n="nav.site">Bu site</a></h2>
+        <div>
+          <p data-i18n="map.site.d">Bu sitenin AWS altyapısı.</p>
+          <ul><li><a href="/bu-site#yollar" data-i18n="site.toc1">Üç yol</a></li><li><a href="/bu-site#sayac" data-i18n="site.toc2">Sayaç</a></li><li><a href="/bu-site#yayin" data-i18n="site.toc3">Yayınlama</a></li><li><a href="/bu-site#botlar" data-i18n="site.toc4">Botlar</a></li><li><a href="/bu-site#tarayici" data-i18n="site.toc5">Tarayıcınızda</a></li></ul>
+        </div>
+      </li>
+      <li>
+        <h2 data-i18n="map.other">Başka adreslerde</h2>
+        <ul class="plain">
+          <li><a href="https://sss.egeuzun.me" target="_blank" rel="noopener" data-i18n="map.faq.d">Sık sorulan sorular</a></li>
+          <li><a href="https://github.com/egeeuzun" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/egeeuzun" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="/assets/Ege_Uzun_CV.pdf" target="_blank" rel="noopener" data-i18n="hero.cv">CV’yi aç (PDF)</a></li>
+        </ul>
+      </li>
+    </ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-name">Ege Uzun<br /><span>&copy; <span id="year">2026</span></span></p>
+      <nav aria-labelledby="footer-pages">
+        <h2 id="footer-pages" data-i18n="footer.pages">Sayfalar</h2>
+        <ul>
+          <li><a href="/" data-i18n="footer.home">Ana sayfa</a></li>
+          <li><a href="/local-zone" data-i18n="nav.lz">İstanbul Local Zone</a></li>
+          <li><a href="/projeler" data-i18n="nav.projects">Projeler</a></li>
+          <li><a href="/bu-site" data-i18n="nav.site">Bu site</a></li>
+          <li><a href="/site-haritasi" data-i18n="footer.map">Site haritası</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-links">
+        <h2 id="footer-links" data-i18n="footer.links">Bağlantılar</h2>
+        <ul>
+          <li><a href="mailto:info@egeuzun.me">info@egeuzun.me</a></li>
+          <li><a href="https://github.com/egeeuzun" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/egeeuzun" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="/assets/Ege_Uzun_CV.pdf" target="_blank" rel="noopener" data-i18n="nav.cv">CV</a></li>
+          <li><a href="https://sss.egeuzun.me" target="_blank" rel="noopener" data-i18n="footer.faq">SSS</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

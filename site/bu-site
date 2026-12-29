@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n="site.meta.title">Bu site nasıl çalışıyor | Ege Uzun</title>
+  <meta name="description" content="egeuzun.me’nin altyapısı: S3, CloudFront, Lambda, DynamoDB ve GitHub Actions." data-i18n-content="site.meta.description" />
+  <link rel="canonical" href="https://egeuzun.me/bu-site" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://egeuzun.me/bu-site" />
+  <meta property="og:title" content="Bu site nasıl çalışıyor | Ege Uzun" data-i18n-content="site.meta.title" />
+  <meta property="og:description" content="egeuzun.me’nin altyapısı: S3, CloudFront, Lambda, DynamoDB ve GitHub Actions." data-i18n-content="site.meta.description" />
+
+  <!-- Tema: varsayılan açık, kullanıcının seçimi hatırlanır -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,400..900;1,400&family=Overpass+Mono:wght@400..600&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <script defer src="/i18n.js"></script>
+  <script defer src="/script.js"></script>
+</head>
+<body>
+  <a class="skip" href="#icerik" data-i18n="skip">İçeriğe geç</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">Ege Uzun</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="main-nav" data-i18n="nav.menu">Menü</button>
+      <nav class="nav" id="main-nav" aria-label="Ana menü" data-i18n-aria="aria.nav">
+        <a href="/local-zone" data-i18n="nav.lz">İstanbul Local Zone</a>
+        <a href="/projeler" data-i18n="nav.projects">Projeler</a>
+        <a href="/bu-site" aria-current="page" data-i18n="nav.site">Bu site</a>
+        <a href="/assets/Ege_Uzun_CV.pdf" target="_blank" rel="noopener" data-i18n="nav.cv">CV</a>
+        <a href="/#iletisim" data-i18n="nav.contact">İletişim</a>
+      </nav>
+      <div class="tools">
+        <button class="tool" id="langToggle" type="button" lang="en" aria-label="EN, switch to English">EN</button>
+        <button class="tool" id="themeToggle" type="button" aria-pressed="false" aria-label="Koyu temayı aç ya da kapat" data-i18n-aria="aria.themeToggle">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor" /></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="icerik" class="wrap" tabindex="-1">
+    <header class="page-head">
+      <h1 data-i18n="site.title">Bu site nasıl çalışıyor</h1>
+      <p class="lead" data-i18n="site.lead">egeuzun.me, Cloud Resume Challenge için kurduğum küçük bir AWS projesi. Sayfalar düz HTML, sürekli çalışan bir sunucu yok.</p>
+    </header>
+
+    <div class="with-toc">
+      <nav class="toc" aria-label="Bu sayfadaki bölümler" data-i18n-aria="aria.toc">
+        <p data-i18n="toc.title">Bu sayfada</p>
+        <ul>
+          <li><a href="#yollar" data-i18n="site.toc1">Üç yol</a></li>
+          <li><a href="#sayac" data-i18n="site.toc2">Sayaç</a></li>
+          <li><a href="#yayin" data-i18n="site.toc3">Yayınlama</a></li>
+          <li><a href="#botlar" data-i18n="site.toc4">Botlar</a></li>
+          <li><a href="#tarayici" data-i18n="site.toc5">Tarayıcınızda</a></li>
+        </ul>
+      </nav>
+      <div class="prose">
+        <section id="yollar">
+          <h2 data-i18n="site.toc1">Üç yol</h2>
+          <div class="paths">
+            <div class="path">
+              <h3 data-i18n="site.p1">Bir sayfa açıldığında</h3>
+              <ol class="steps"><li><strong data-i18n="site.n.browser">Tarayıcı</strong></li><li><strong data-i18n="site.n.cf">CloudFront</strong><span data-i18n="site.n.cf.d">önce bot kuralları çalışır</span></li><li><strong data-i18n="site.n.s3">S3</strong><span data-i18n="site.n.s3.d">HTML, CSS, JS</span></li></ol>
+            </div>
+            <div class="path">
+              <h3 data-i18n="site.p2">Sayaç arttığında</h3>
+              <ol class="steps"><li><strong data-i18n="site.n.home">Ana sayfa</strong></li><li><strong data-i18n="site.n.lambda">Lambda</strong><span data-i18n="site.n.lambda.d">fonksiyon URL’si, eu-west-1</span></li><li><strong data-i18n="site.n.ddb">DynamoDB</strong><span data-i18n="site.n.ddb.d">tek kayıt, tek sayı</span></li></ol>
+            </div>
+            <div class="path">
+              <h3 data-i18n="site.p3">Site güncellendiğinde</h3>
+              <ol class="steps"><li><strong data-i18n="site.n.push">main dalına push</strong></li><li><strong data-i18n="site.n.gha">GitHub Actions</strong><span data-i18n="site.n.gha.d">S3 ile eşitler</span></li><li><strong data-i18n="site.n.s3">S3</strong></li></ol>
+            </div>
+          </div>
+        </section>
+
+        <section id="sayac">
+          <h2 data-i18n="site.toc2">Sayaç</h2>
+          <p data-i18n="site.counter.1">Ana sayfa her açıldığında bir Lambda fonksiyonu DynamoDB’deki sayıyı bir artırıp yeni değeri döndürür. Artırma tek bir atomik işlem, yani aynı anda gelen iki istek birbirini ezmez.</p>
+          <p data-i18n="site.counter.2">Sayı kişi değil sayfa açılışı sayar: sayfayı iki kez açarsanız iki artar. Fonksiyon tabloya sayıdan başka bir şey yazmaz.</p>
+        </section>
+
+        <section id="yayin">
+          <h2 data-i18n="site.toc3">Yayınlama</h2>
+          <p data-i18n="site.deploy.1"><code>main</code> dalına gelen her push, depoyu S3 ile eşitleyen bir GitHub Actions akışını başlatır. Derleme adımı yok; depodaki dosya neyse yayına giden de o.</p>
+          <p data-i18n="site.deploy.2">Adreslerin sonunda <code>.html</code> olmaması için bazı sayfalar uzantısız duruyor. S3 bunların türünü bilemediği için akış, içerik türünü sonradan <code>text/html</code> yapıyor.</p>
+          <p data-i18n="site.deploy.3">CV kişisel bilgi içerdiği için depoda değil. Ayrı bir betikle yükleniyor ve eşitleme sırasında o klasöre dokunulmuyor.</p>
+        </section>
+
+        <section id="botlar">
+          <h2 data-i18n="site.toc4">Botlar</h2>
+          <p data-i18n="site.bots.intro">CloudFront’ta her istekten önce çalışan küçük bir fonksiyon, kendini tanıtan botları ayırır. Arama ve yapay zekâ botlarının listesi <a href="/robots.txt">robots.txt</a> dosyasında da var.</p>
+          <table class="access">
+            <thead><tr><th scope="col" data-i18n="site.bots.who">Kim</th><th scope="col" data-i18n="site.bots.pages">Sayfalar</th><th scope="col" data-i18n="site.bots.cv">CV</th></tr></thead>
+            <tbody>
+            <tr><th scope="row" data-i18n="site.bots.1">Ziyaretçiler, arama motorları, bağlantı önizlemeleri</th><td class="st-pass"><span data-i18n="site.bots.open">Açık</span></td><td class="st-pass"><span data-i18n="site.bots.open">Açık</span></td></tr>
+            <tr><th scope="row" data-i18n="site.bots.2">Yapay zekâ arama ve asistan botları</th><td class="st-pass"><span data-i18n="site.bots.open">Açık</span></td><td class="st-fail"><span data-i18n="site.bots.closed">Kapalı</span></td></tr>
+            <tr><th scope="row" data-i18n="site.bots.3">Betikler, HTTP kütüphaneleri, diğer botlar</th><td class="st-pass"><span data-i18n="site.bots.open">Açık</span></td><td class="st-fail"><span data-i18n="site.bots.closed">Kapalı</span></td></tr>
+            <tr><th scope="row" data-i18n="site.bots.4">Yapay zekâ eğitim tarayıcıları</th><td class="st-fail"><span data-i18n="site.bots.closed">Kapalı</span></td><td class="st-fail"><span data-i18n="site.bots.closed">Kapalı</span></td></tr>
+            </tbody>
+          </table>
+          <p class="note" data-i18n="site.bots.limit">Bu kural kendini dürüstçe tanıtan botları durdurur. Kendini tarayıcı gibi gösteren bir istemciyi durdurmaz.</p>
+        </section>
+
+        <section id="tarayici">
+          <h2 data-i18n="site.toc5">Tarayıcınızda</h2>
+          <p data-i18n="site.browser.1">Site yalnızca iki tercihinizi, temayı ve dili, tarayıcınızda saklar. Yazı tipleri Google Fonts’tan, Iris sayfasındaki grafik kütüphanesi jsDelivr’den yüklenir.</p>
+          <p><a href="https://github.com/egeeuzun/aws-cloud-resume-challenge" target="_blank" rel="noopener" data-i18n="site.source">Sitenin kaynak kodu</a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-name">Ege Uzun<br /><span>&copy; <span id="year">2026</span></span></p>
+      <nav aria-labelledby="footer-pages">
+        <h2 id="footer-pages" data-i18n="footer.pages">Sayfalar</h2>
+        <ul>
+          <li><a href="/" data-i18n="footer.home">Ana sayfa</a></li>
+          <li><a href="/local-zone" data-i18n="nav.lz">İstanbul Local Zone</a></li>
+          <li><a href="/projeler" data-i18n="nav.projects">Projeler</a></li>
+          <li><a href="/bu-site" data-i18n="nav.site">Bu site</a></li>
+          <li><a href="/site-haritasi" data-i18n="footer.map">Site haritası</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-links">
+        <h2 id="footer-links" data-i18n="footer.links">Bağlantılar</h2>
+        <ul>
+          <li><a href="mailto:info@egeuzun.me">info@egeuzun.me</a></li>
+          <li><a href="https://github.com/egeeuzun" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/egeeuzun" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="/assets/Ege_Uzun_CV.pdf" target="_blank" rel="noopener" data-i18n="nav.cv">CV</a></li>
+          <li><a href="https://sss.egeuzun.me" target="_blank" rel="noopener" data-i18n="footer.faq">SSS</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

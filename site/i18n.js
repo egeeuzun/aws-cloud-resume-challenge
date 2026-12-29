@@ -1,338 +1,674 @@
 (function () {
   'use strict';
 
-  /* ══════════════════════════════════════════
-     Translation Dictionaries
-     ══════════════════════════════════════════ */
+  /* Tüm metinler iki dilde burada durur. HTML'deki metin Türkçe varsayılandır;
+     sayfa açılınca sözlükteki değerle değiştirilir. Yeni metin eklerken iki dile de ekleyin. */
   var translations = {
     tr: {
-      /* ── Nav ── */
-      'nav.about': 'Hakkımda',
+      /* Üst ve alt bölüm (tüm sayfalarda ortak) */
+      'skip': 'İçeriğe geç',
+      'nav.lz': 'İstanbul Local Zone',
       'nav.projects': 'Projeler',
+      'nav.site': 'Bu site',
       'nav.cv': 'CV',
       'nav.contact': 'İletişim',
-      'nav.home': 'Ana Sayfa',
-      'nav.faq': 'SSS',
-
-      /* ── Hero / About ── */
-      'hero.subtitle': 'Bulut altyapıları tasarlıyor, otomasyon çözümleri geliştiriyorum.',
-      'visitor.label': 'Ziyaretçi: ',
-
-      /* ── Projects ── */
-      'projects.title': 'Projeler',
-      'project.lz.name': 'İstanbul Local Zone\'da WooCommerce',
-      'project.lz.desc': 'Frankfurt\'ta çalışan bir WooCommerce mağazasını, müşteri verisi Türkiye\'de kalsın diye AWS İstanbul Local Zone\'a taşıdım ve verinin gerçekten Türkiye\'de kalıp kalmadığını otomatik bir denetimle kontrol ettim. Proje üç açık kaynak parçadan oluşuyor:',
-      'project.lz.infra': '<a href="https://github.com/egeeuzun/woocommerce-istanbul-local-zone" target="_blank" rel="noopener">Altyapı (Terraform)</a>: Aynı mağaza iki ortamda kuruluyor: Frankfurt\'ta ECS Fargate ve RDS; İstanbul Local Zone\'da ise Fargate ve RDS olmadığı için EC2 üzerinde ECS ve şifreli EBS ile zorunlu TLS kullanan, kendi kurduğum MariaDB 11.8. Yedekler zone içinde kalan DLM snapshot\'larıyla alınıyor, iki ortamın önünde de CloudFront ve WAF var. Türkiye\'den yapılan k6 ölçümünde dinamik sayfalar %37–67 hızlandı (sipariş verme 1045 ms → 529 ms).',
-      'project.lz.image': '<a href="https://github.com/egeeuzun/wordpress-shop-demo" target="_blank" rel="noopener">WordPress imajı</a>: ECS için Docker imajı olarak paketlenmiş, açılışta kendini Türkçe kurup sentetik veriyle dolduran bir demo market: 86 ürün, 150 müşteri, ~330 sipariş, ~200 yorum ve izlenecek hassas veri olarak her siparişte TCKN. Üst bar, isteğin geçtiği CloudFront edge\'ini ve sunucunun çalıştığı zone\'u canlı ölçüp gösteriyor.',
-      'project.lz.guard': '<a href="https://github.com/egeeuzun/residency-guard" target="_blank" rel="noopener">Residency Guard</a>: Python ve boto3 ile yazdığım salt okunur denetim aracı. 9 kuralla CloudWatch loglarındaki IP, e-posta ve TCKN desenlerini, ECS Exec oturumlarını, NAT çıkışını (VPC Flow Logs ve Athena), DNS sorgularını, snapshot kopyalarını ve yedek politikasını tarayıp ✅ / ⚠️ / ❌ raporu üretiyor. İlk denetimde 12 ❌ çıktı; düzeltmelerden sonra sonuç 15 ✅, 1 ⚠️, 1 ❌ (Frankfurt\'taki NAT çıkışı).',
-      'project.crc.desc': 'Statik web sitesi, API ve veritabanı birleşimiyle bulut üzerinde uçtan uca bir altyapı örneği.',
-      'project.m365.name': 'Auto-M365-User-Add',
-      'project.m365.desc': 'Microsoft Graph API ile otomatik M365 kullanıcı tedariki ve lisanslama akışı.',
-      'project.langchain.name': 'LangChain Fon Analizi',
-      'project.langchain.desc': 'LangChain ve LLM tabanlı doküman analizi: kaynak metinlerden yapılandırılmış içgörü ve soru-cevap akışı.',
-      'project.iris.name': 'Iris Veri Seti Analizi',
-      'project.iris.desc': 'Keşifsel veri analizi ve Plotly ile interaktif görselleştirme çalışması.',
-
-      /* ── Contact ── */
-      'contact.title': 'İletişim',
-
-      /* ── Footer ── */
-      'footer.about': 'Hakkımda',
-      'footer.projects': 'Projeler',
-      'footer.contact': 'İletişim',
-      'footer.home': 'Ana Sayfa',
+      'nav.menu': 'Menü',
+      'aria.nav': 'Ana menü',
+      'aria.themeToggle': 'Koyu temayı aç ya da kapat',
+      'aria.toc': 'Bu sayfadaki bölümler',
+      'toc.title': 'Bu sayfada',
+      'footer.pages': 'Sayfalar',
+      'footer.links': 'Bağlantılar',
+      'footer.home': 'Ana sayfa',
+      'footer.map': 'Site haritası',
       'footer.faq': 'SSS',
+      'ui.repo': 'GitHub deposu',
 
-      /* ── Aria labels ── */
-      'aria.navToggle': 'Menüyü aç/kapat',
-      'aria.themeToggle': 'Tema değiştir',
-      'aria.langToggle': 'Switch to English',
-
-      /* ── Meta ── */
+      /* Ana sayfa */
       'meta.title': 'Ege Uzun | Cloud & DevOps',
-      'meta.description': 'Ege Uzun — Bulut altyapıları, otomasyon çözümleri ve DevOps projeleri.',
+      'meta.description': 'Ege Uzun: bulut altyapıları, otomasyon çözümleri ve DevOps projeleri.',
+      'hero.subtitle': 'Bulut altyapıları tasarlıyor, otomasyon çözümleri geliştiriyorum.',
+      'hero.lead': 'Frankfurt’ta çalışan bir mağazayı, müşteri verisi Türkiye’de kalsın diye AWS İstanbul Local Zone’a taşıdım. Sonra verinin gerçekten orada kalıp kalmadığını denetledim.',
+      'hero.cta': 'Projenin tamamını oku',
+      'hero.cv': 'CV’yi aç (PDF)',
 
-      /* ── 404 Page ── */
-      '404.title': '404',
-      '404.desc': 'Aradığınız sayfa taşınmış, silinmiş ya da hiç var olmamış olabilir.',
+      /* Mesafe figürü */
+      'road.title': 'Mağazanın hangi parçası nerede duruyor?',
+      'road.before': 'Taşımadan önce',
+      'road.after': 'Taşımadan sonra',
+      'road.group': 'Taşımadan önceki ya da sonraki durumu göster',
+      'road.fra': 'Frankfurt',
+      'road.ist': 'İstanbul',
+      'road.fra.sub': '<span>AWS bölgesi,</span> <span>eu-central-1</span>',
+      'road.ist.sub': '<span>Local Zone,</span> <span>eu-central-1-ist-1a</span>',
+      'road.r1': 'Mağaza sunucuları',
+      'road.r1.b': 'ECS, Fargate',
+      'road.r1.a': 'ECS, EC2 üzerinde',
+      'road.r2': 'Müşteri veritabanı',
+      'road.r2.b': 'RDS MariaDB',
+      'road.r2.a': 'MariaDB 11.8, EC2',
+      'road.r3': 'Veritabanı yedekleri',
+      'road.r3.b': 'RDS, AWS Backup',
+      'road.r3.a': 'EBS snapshot',
+      'road.r4': 'Yük dengeleyici',
+      'road.r4.v': 'ALB',
+      'road.r5': 'Ürün görselleri',
+      'road.r5.v': 'S3',
+      'road.r6': 'İnternete çıkış',
+      'road.r6.v': 'NAT gateway',
+      'road.r7': 'İmaj deposu ve sırlar',
+      'road.r7.v': 'ECR, SSM',
+      'road.order': 'Sipariş verme süresi',
+      'road.was': 'önce 1045 ms',
+      'road.note': 'Mesafe iki şehrin merkezi arasında kuş uçuşu, yaklaşık 1.870 km. Süreler Türkiye’den k6 ile ölçüldü. Mağaza bir demodur, içindeki müşteri verisi sentetiktir.',
+
+      /* Ana sayfa: projeler ve iletişim */
+      'projects.title': 'Projeler',
+      'home.lz.title': 'İstanbul Local Zone’da WooCommerce',
+      'home.lz.text': 'Taşıma üç ayrı depodan oluşuyor.',
+      'home.lz.infra': '<strong>Altyapı</strong> Aynı mağazayı Frankfurt’a ve İstanbul’a kuran Terraform kodu.',
+      'home.lz.image': '<strong>Demo mağaza</strong> Açılışta kendini kuran ve sentetik veriyle dolduran WordPress imajı.',
+      'home.lz.guard': '<strong>Residency Guard</strong> Kişisel verinin nerede durduğunu 9 kuralla kontrol eden salt okunur araç.',
+      'home.lz.link': 'Mimari, ölçümler ve denetim sonuçları',
+      'home.all': 'Tüm projeler',
+      'contact.title': 'İletişim',
+      'contact.text': 'Bana en kolay e-postayla ulaşabilirsiniz.',
+      'visitor.label': 'Bu sayfa şimdiye kadar açıldı:',
+      'visitor.how': 'Nasıl sayılıyor?',
+
+      /* Proje açıklamaları (ana sayfa ve proje dizini) */
+      'project.crc.name': 'Cloud Resume Challenge',
+      'project.crc.desc': 'Şu an baktığınız site: S3 ve CloudFront’ta statik sayfalar, Lambda ve DynamoDB’de bir sayaç.',
+      'project.m365.name': 'Auto-M365-User-Add',
+      'project.m365.desc': 'Microsoft Graph API ile Microsoft 365 kullanıcısı açan ve lisans atayan Python betiği.',
+      'project.langchain.name': 'LangChain ile Fransa seçim analizi',
+      'project.langchain.desc': 'Seçim sonuçlarını CSV’den SQLite’a aktarır; doğal dille sorulan soruyu SQL’e çevirip yanıtlar.',
+      'project.iris.name': 'Iris veri seti analizi',
+      'project.iris.desc': '150 çiçek ölçümü üzerinde keşifsel analiz, etkileşimli grafikler ve KNN sınıflandırması.',
+      'project.orbit.name': 'Orbit',
+      'project.orbit.desc': 'Android için WebView tabanlı tarayıcı. Reklamları Brave’in adblock-rust motoruyla engeller, sayfaları yerinde çevirir.',
+
+      /* Proje dizini */
+      'index.meta.title': 'Projeler | Ege Uzun',
+      'index.meta.description': 'Ege Uzun’un bulut altyapısı, otomasyon, veri ve uygulama projeleri.',
+      'index.title': 'Projeler',
+      'index.lead': 'Hepsinin kodu GitHub’da açık. Bazılarının bu sitede ayrıntılı bir sayfası var.',
+      'index.g1': 'Bulut altyapısı',
+      'index.g2': 'Otomasyon',
+      'index.g3': 'Veri ve uygulama',
+      'index.page': 'Ayrıntılı sayfa',
+      'index.infra.name': 'woocommerce-istanbul-local-zone',
+      'index.infra.desc': 'WooCommerce mağazasını Frankfurt’a ve İstanbul Local Zone’a kuran Terraform modülleri: ağ, yük dengeleyici, ECS, veritabanı, CDN, yedek ve denetim rolü.',
+      'index.image.name': 'wordpress-shop-demo',
+      'index.image.desc': 'ECS için paketlenmiş demo market. 86 ürün, 150 müşteri, yaklaşık 330 sipariş ve 200 yorumla kendini doldurur. Üst barı, isteğin hangi CloudFront noktasından geçtiğini canlı gösterir.',
+      'index.guard.name': 'residency-guard',
+      'index.guard.desc': 'Bir AWS hesabını tarayıp kişisel veri taşıyan her kaynağın nerede durduğunu raporlar. Hesapta hiçbir şeyi değiştirmez.',
+      'index.crc.more': 'Nasıl çalıştığını oku',
+
+      /* İstanbul Local Zone vaka sayfası */
+      'lz.meta.title': 'İstanbul Local Zone’da WooCommerce | Ege Uzun',
+      'lz.meta.description': 'Bir WooCommerce mağazasını Frankfurt’tan AWS İstanbul Local Zone’a taşımak: mimari, hız ölçümleri ve veri yerelliği denetimi.',
+      'lz.title': 'Bir mağazayı Frankfurt’tan İstanbul’a taşımak',
+      'lz.lead': 'Amaç müşteri verisini Türkiye’de tutmaktı. Sunucuları taşımak bunun yalnızca ilk yarısı; ikinci yarısı, verinin başka yollardan dışarı çıkmadığını göstermek.',
+      'lz.toc1': 'Neden Local Zone',
+      'lz.toc2': 'Ne değişti',
+      'lz.toc3': 'Hız',
+      'lz.toc4': 'Denetim',
+      'lz.toc5': 'Bedeli',
+      'lz.toc6': 'Depolar',
+      'lz.why.1': 'Local Zone, bir AWS bölgesinin başka bir şehre yerleştirilmiş küçük bir parçası. İstanbul’daki (<code>eu-central-1-ist-1a</code>) Frankfurt bölgesine bağlı, ama sunucuları ve diskleri İstanbul’da.',
+      'lz.why.2': 'Orada her servis yok. EC2, EBS, S3, yük dengeleyici ve ECS var; RDS, Fargate, EFS ve ElastiCache yok. Eksik olan her servisin yerine kendi işlettiğim bir şey koymam gerekti.',
+      'lz.why.3': 'Taşınan mağaza Yerel Market, bu proje için hazırladığım demo market. Müşterileri, siparişleri ve kimlik numaraları uydurma ama gerçeğine benziyor. Böylece kişisel verinin nereye gittiği izlenebiliyor.',
+      'lz.change.intro': 'Aynı mağaza iki ortama da aynı imajla kuruluyor. Fark yalnızca yerden ve platformdan geliyor. İki ortamın da önünde CloudFront ve WAF var.',
+      'lz.t.part': 'Parça',
+      'lz.t.why': 'Neden',
+      'lz.t1.p': 'Sunucular',
+      'lz.t1.f': 'ECS, Fargate',
+      'lz.t1.i': 'ECS, EC2 (C7i / M7i)',
+      'lz.t1.w': 'Fargate Local Zone’da çalışmıyor. Sunucuları güncellemek artık bana düşüyor.',
+      'lz.t2.p': 'Veritabanı',
+      'lz.t2.f': 'RDS MariaDB',
+      'lz.t2.i': 'EC2’de MariaDB 11.8, şifreli EBS, zorunlu TLS',
+      'lz.t2.w': 'RDS orada sunulmuyor.',
+      'lz.t3.p': 'Yedekler',
+      'lz.t3.f': 'RDS yedekleri ve AWS Backup',
+      'lz.t3.i': 'Her gece EBS snapshot, zone içinde, son 7 kopya',
+      'lz.t3.w': 'Normal bir snapshot Frankfurt’a yazılırdı. Yedeğin de İstanbul’da kalması gerekiyor.',
+      'lz.t4.p': 'Yük dengeleyici',
+      'lz.t4.f': 'ALB, iki erişilebilirlik alanında',
+      'lz.t4.i': 'Zone’un kendi ALB’si',
+      'lz.t4.w': 'Bir ALB, normal alt ağlarla Local Zone alt ağlarını birlikte kullanamıyor.',
+      'lz.t5.p': 'Ürün görselleri',
+      'lz.t5.f': 'S3',
+      'lz.t5.i': 'Hâlâ Frankfurt’taki S3',
+      'lz.t5.w': 'Ürün fotoğrafı kişisel veri değil. Zone’daki S3 farklı bir bucket türü ve medya eklentisiyle henüz denenmedi.',
+      'lz.speed.fig': 'Sipariş verme süresi',
+      'lz.speed.cap': 'Türkiye’den k6 ile ölçüldü. Kısa olan daha iyi.',
+      'lz.speed.text': 'Sipariş verme yaklaşık yarı süreye indi. Diğer dinamik sayfalarla birlikte kazanç %37 ile %67 arasında.',
+      'lz.speed.text2': 'Her sayfa hızlanmıyor. CloudFront önbellekteki sayfaları zaten İstanbul’dan sunuyordu. Kazanç, önbelleğe alınamayan sayfalarda: sepet, ödeme, hesabım ve yönetim paneli.',
+      'lz.audit.1': 'Veri beklenmedik yollardan sızar: Frankfurt’taki loglara düşen IP adresleri, geride kalan eski snapshot’lar, dış servis çağıran eklentiler. Residency Guard hesabı salt okunur tarar ve her bulguyu üç durumdan birine koyar.',
+      'lz.audit.2': 'İlk sürümü bilerek en basit haliyle kurdum, sonra denetimin bulduklarını düzelttim.',
+      'lz.audit.first': 'İlk denetim',
+      'lz.audit.last': 'Düzeltmelerden sonra',
+      'lz.audit.fail': 'Türkiye dışında',
+      'lz.audit.warn': 'Elle bakılmalı',
+      'lz.audit.pass': 'Uygun',
+      'lz.audit.cap': 'Her işaret bir bulgu. Kalan tek ihlal, zone’un Frankfurt üzerinden geçen internet çıkışı. İki rapordaki toplam bulgu sayısı aynı değil (30 ve 17).',
+      'lz.rules': 'Denetimin 9 kuralı',
+      'lz.rg1': 'Uygulama loglarında IP, e-posta ya da TCKN var mı, log nerede duruyor',
+      'lz.rg2': 'ECS Exec oturum kayıtlarının yazıldığı yer',
+      'lz.rg3': 'Zone’un internete ve AWS API’lerine çıkış yolu',
+      'lz.rg4': 'Uygulamanın çağırdığı dış servisler, DNS sorgularından',
+      'lz.rg5': 'Türkiye’de kalmalı diye etiketlenmiş kaynakların gerçek konumu',
+      'lz.rg6': 'Etiketsiz kopyalar: EBS ve RDS snapshot’ları, AWS Backup kayıtları',
+      'lz.rg7': 'İsteği işleyen ECS task’larının çalıştığı yer',
+      'lz.rg8': 'Yedek politikasının hedefi ve bölgeler arası kopyası',
+      'lz.rg9': 'Denetimin kendi verisinin yeri ve saklama süresi',
+      'lz.legal': 'Bu bir hukuki görüş değil ve KVKK uyumu iddia etmiyor. İddia daha dar: kişisel veriyi tutan kaynaklar Türkiye’de ve bunu otomatik bir denetim kontrol ediyor.',
+      'lz.cost.1': '<strong>Tek lokasyon.</strong> Local Zone tek bir tesis. O durursa mağaza da durur; veritabanı da tek sunucu.',
+      'lz.cost.2': '<strong>Daha çok iş.</strong> Yönetilen veritabanı ve Fargate yok. Sunucuların güncellenmesi, yedeklerin denenmesi gerekiyor.',
+      'lz.cost.3': '<strong>Frankfurt’ta kalanlar.</strong> NAT gateway, ürün görselleri, imaj deposu, sırlar, Terraform state ve AWS’nin yönetim API’leri.',
+
+      /* Bu site */
+      'site.meta.title': 'Bu site nasıl çalışıyor | Ege Uzun',
+      'site.meta.description': 'egeuzun.me’nin altyapısı: S3, CloudFront, Lambda, DynamoDB ve GitHub Actions.',
+      'site.title': 'Bu site nasıl çalışıyor',
+      'site.lead': 'egeuzun.me, Cloud Resume Challenge için kurduğum küçük bir AWS projesi. Sayfalar düz HTML, sürekli çalışan bir sunucu yok.',
+      'site.toc1': 'Üç yol',
+      'site.toc2': 'Sayaç',
+      'site.toc3': 'Yayınlama',
+      'site.toc4': 'Botlar',
+      'site.toc5': 'Tarayıcınızda',
+      'site.p1': 'Bir sayfa açıldığında',
+      'site.p2': 'Sayaç arttığında',
+      'site.p3': 'Site güncellendiğinde',
+      'site.n.browser': 'Tarayıcı',
+      'site.n.home': 'Ana sayfa',
+      'site.n.cf': 'CloudFront',
+      'site.n.cf.d': 'önce bot kuralları çalışır',
+      'site.n.s3': 'S3',
+      'site.n.s3.d': 'HTML, CSS, JS',
+      'site.n.lambda': 'Lambda',
+      'site.n.lambda.d': 'fonksiyon URL’si, eu-west-1',
+      'site.n.ddb': 'DynamoDB',
+      'site.n.ddb.d': 'tek kayıt, tek sayı',
+      'site.n.push': 'main dalına push',
+      'site.n.gha': 'GitHub Actions',
+      'site.n.gha.d': 'S3 ile eşitler',
+      'site.counter.1': 'Ana sayfa her açıldığında bir Lambda fonksiyonu DynamoDB’deki sayıyı bir artırıp yeni değeri döndürür. Artırma tek bir atomik işlem, yani aynı anda gelen iki istek birbirini ezmez.',
+      'site.counter.2': 'Sayı kişi değil sayfa açılışı sayar: sayfayı iki kez açarsanız iki artar. Fonksiyon tabloya sayıdan başka bir şey yazmaz.',
+      'site.deploy.1': '<code>main</code> dalına gelen her push, depoyu S3 ile eşitleyen bir GitHub Actions akışını başlatır. Derleme adımı yok; depodaki dosya neyse yayına giden de o.',
+      'site.deploy.2': 'Adreslerin sonunda <code>.html</code> olmaması için bazı sayfalar uzantısız duruyor. S3 bunların türünü bilemediği için akış, içerik türünü sonradan <code>text/html</code> yapıyor.',
+      'site.deploy.3': 'CV kişisel bilgi içerdiği için depoda değil. Ayrı bir betikle yükleniyor ve eşitleme sırasında o klasöre dokunulmuyor.',
+      'site.bots.intro': 'CloudFront’ta her istekten önce çalışan küçük bir fonksiyon, kendini tanıtan botları ayırır. Arama ve yapay zekâ botlarının listesi <a href="/robots.txt">robots.txt</a> dosyasında da var.',
+      'site.bots.who': 'Kim',
+      'site.bots.pages': 'Sayfalar',
+      'site.bots.cv': 'CV',
+      'site.bots.open': 'Açık',
+      'site.bots.closed': 'Kapalı',
+      'site.bots.1': 'Ziyaretçiler, arama motorları, bağlantı önizlemeleri',
+      'site.bots.2': 'Yapay zekâ arama ve asistan botları',
+      'site.bots.3': 'Betikler, HTTP kütüphaneleri, diğer botlar',
+      'site.bots.4': 'Yapay zekâ eğitim tarayıcıları',
+      'site.bots.limit': 'Bu kural kendini dürüstçe tanıtan botları durdurur. Kendini tarayıcı gibi gösteren bir istemciyi durdurmaz.',
+      'site.browser.1': 'Site yalnızca iki tercihinizi, temayı ve dili, tarayıcınızda saklar. Yazı tipleri Google Fonts’tan, Iris sayfasındaki grafik kütüphanesi jsDelivr’den yüklenir.',
+      'site.source': 'Sitenin kaynak kodu',
+
+      /* Site haritası */
+      'map.meta.title': 'Site haritası | Ege Uzun',
+      'map.meta.description': 'egeuzun.me’deki tüm sayfalar ve bölümleri.',
+      'map.title': 'Site haritası',
+      'map.home.d': 'Kim olduğum, taşıma figürü, seçilmiş projeler ve iletişim.',
+      'map.lz.d': 'Mağazanın Frankfurt’tan İstanbul’a taşınması.',
+      'map.projects.d': 'Bütün projeler, kullanılan araçlar ve depo bağlantıları.',
+      'map.site.d': 'Bu sitenin AWS altyapısı.',
+      'map.other': 'Başka adreslerde',
+      'map.faq.d': 'Sık sorulan sorular',
+
+      /* 404 */
+      '404.meta.title': 'Sayfa bulunamadı | Ege Uzun',
+      '404.title': 'Bu yol bir yere çıkmıyor',
+      '404.desc': 'Aradığınız sayfa taşınmış, silinmiş ya da hiç var olmamış olabilir. Hata kodu 404.',
       '404.home': 'Ana sayfaya dön',
       '404.back': 'Geri dön',
-      '404.meta.title': '404 — Sayfa Bulunamadı',
+      '404.map': 'Site haritasına bak',
 
+      /* Iris */
+      'iris.meta.title': 'Iris veri seti analizi | Ege Uzun',
+      'iris.meta.description': 'Iris veri seti üzerinde keşifsel analiz, etkileşimli grafikler ve KNN modeli.',
+      'iris.title': 'Iris veri seti analizi',
+      'iris.desc': 'Üç iris türünden (setosa, versicolor, virginica) ellişer çiçeğin çanak ve taç yaprak ölçümleri. Setosa diğerlerinden kolayca ayrılıyor; öteki ikisi birbirine karışıyor.',
+      'iris.data.title': 'Veri',
+      'iris.data.desc': 'Ölçümler santimetre cinsinden ve sayfa açılırken <a href="/data/iris.csv" download>iris.csv</a> dosyasından okunuyor.',
+      'iris.data.rows': 'İlk 10 satır',
+      'iris.summary': 'Özet istatistikler',
+      'iris.col.feature': 'Ölçüm',
+      'iris.col.n': 'Adet',
+      'iris.col.mean': 'Ortalama',
+      'iris.col.std': 'Std. sapma',
+      'iris.col.min': 'En az',
+      'iris.col.max': 'En çok',
+      'iris.col.species': 'Tür',
+      'iris.sl': 'Çanak yaprak uzunluğu',
+      'iris.sw': 'Çanak yaprak genişliği',
+      'iris.pl': 'Taç yaprak uzunluğu',
+      'iris.pw': 'Taç yaprak genişliği',
+      'iris.freq': 'Çiçek sayısı',
+      'iris.vs1': 'Çanak yaprak: uzunluk ve genişlik',
+      'iris.vs2': 'Taç yaprak: uzunluk ve genişlik',
+      'iris.charts.title': 'Grafikler',
+      'iris.charts.desc': 'Türleri en net ayıran ölçüm taç yaprak. Bir türü gizlemek için açıklamadaki adına tıklayın.',
+      'iris.model.title': 'Sınıflandırma',
+      'iris.model.desc': 'Defterde üç model, verinin %70’iyle eğitilip kalan 45 çiçekle denendi. Test kümesi küçük olduğu için tek bir çiçek sonucu yaklaşık 2 puan değiştirir.',
+      'iris.model.name': 'Model',
+      'iris.model.acc': 'Doğruluk (%)',
+      'iris.model.lr': 'Lojistik regresyon',
+      'iris.model.knn': 'KNN (5 komşu)',
+      'iris.model.dt': 'Karar ağacı',
+      'iris.code.title': 'KNN örneği',
+      'iris.code.1': '# Veri setini yükle',
+      'iris.code.2': '# Özellikleri ve etiketi ayır',
+      'iris.code.3': '# Eğitim ve test kümelerine böl',
+      'iris.code.4': '# Ölçekle',
+      'iris.code.5': '# Eğit ve değerlendir',
+      'iris.download.notebook': 'Analiz defterini indir',
+      'iris.download.knn': 'KNN defterini indir',
+      'iris.download.colab': 'Colab’da aç',
+      'iris.error': 'Veri yüklenemedi. Sayfayı yenilemeyi deneyin.',
+      'iris.error.charts': 'Grafik kütüphanesi yüklenemedi. Veriler yukarıdaki tablolarda.',
 
-
-      /* ── Iris Page ── */
-      'iris.title': 'Iris Veri Seti Analizi ve Görselleştirme',
-      'iris.desc': 'Iris veri seti; üç iris türü (setosa, versicolor, virginica) için sepal/petal uzunluk ve genişlik ölçümlerini içerir.',
-      'iris.data.title': 'Veri Yükleme ve Keşif',
-      'iris.data.desc': 'Sayfa, yerel <code>data/iris.csv</code> dosyasını otomatik yükler.',
-      'iris.data.rows': 'İlk Satırlar',
-      'iris.charts.title': 'Görselleştirmeler',
-      'iris.model.title': 'Python ile Modelleme (KNN)',
-      'iris.model.desc': 'Aşağıda KNN sınıflandırıcı ile örnek eğitim-değerlendirme akışı yer alır. İndirilebilir Jupyter defteri de mevcuttur.',
-      'iris.download.notebook': 'Jupyter Notebook\'u indir',
-      'iris.download.colab': 'Colab\'da aç',
-      'iris.meta.title': 'Iris Veri Seti Analizi ve Görselleştirme',
-      'iris.meta.description': 'Iris veri seti üzerinde keşifsel analiz, Plotly görselleştirme ve KNN modelleme.',
-
-      /* ── Auto-M365 Page ── */
-      'm365.title': 'Auto‑M365‑User‑Add',
-      'm365.subtitle': 'Microsoft Graph API ile otomatik kullanıcı tedariki ve lisans atama script\'i.',
-      'm365.summary.title': 'Özet',
-      'm365.summary.text': 'Bu araç, Azure AD uygulama kimlik bilgileri (Client Credentials flow) ile Microsoft Graph API\'ye erişip yeni kullanıcı oluşturur ve lisans atar.',
-      'm365.download.script': 'Python script\'i indir',
-      'm365.requirements.title': 'Gereksinimler',
-      'm365.req.1': 'Python 3.8+',
-      'm365.req.2': 'Azure AD\'de uygulama (App registration) ve gerekli Graph izinleri',
-      'm365.config.title': 'Yapılandırma',
-      'm365.config.desc': 'Kimlik bilgilerini ortam değişkeni olarak ayarlayın:',
-      'm365.config.note': 'Örnek kullanıcı ve lisans verisi script içinde yer alır; dilerseniz JSON\'dan da okuyacak şekilde genişletilebilir.',
-      'm365.code.title': 'Örnek Kod',
-      'm365.code.more': 'Daha fazlası:',
-      'm365.code.link': 'Graph API — Kullanıcı oluştur',
-      'm365.security.title': 'Güvenlik Notları',
-      'm365.security.1': 'İstemci sırrını (.env/KeyVault) güvenli saklayın; koda gömmeyin.',
-      'm365.security.2': 'Uygulama izinlerini en az ayrıcalık ilkesine göre verin.',
-      'm365.security.3': 'Üretimde hata/denge kontrolleri ve kayıt (logging) ekleyin.',
-      'm365.meta.title': 'Auto‑M365‑User‑Add — Otomatik Kullanıcı Tedariki',
-      'm365.meta.description': 'Microsoft Graph API ile otomatik M365 kullanıcı tedariki ve lisans atama.',
+      /* Auto-M365-User-Add */
+      'm365.meta.title': 'Auto-M365-User-Add | Ege Uzun',
+      'm365.meta.description': 'Microsoft Graph API ile Microsoft 365 kullanıcısı açan ve lisans atayan Python betiği.',
+      'm365.title': 'Auto-M365-User-Add',
+      'm365.subtitle': 'Yeni bir Microsoft 365 kullanıcısı açar ve lisansını atar. Yönetim panelinde elle yapılan iki adımı tek betikte birleştirir.',
+      'm365.how.title': 'Nasıl çalışır',
+      'm365.how.1': 'Azure AD uygulamasının kimlik bilgileriyle (client credentials akışı) erişim belirteci alır.',
+      'm365.how.2': 'Graph API’ye <code>/users</code> isteği göndererek kullanıcıyı oluşturur.',
+      'm365.how.3': 'Dönen kullanıcı kimliğiyle <code>assignLicense</code> çağırıp lisansı atar.',
+      'm365.setup.title': 'Kurulum',
+      'm365.req.1': 'Python 3.8 ya da üstü',
+      'm365.req.2': 'Azure AD’de bir uygulama kaydı ve gerekli Graph izinleri',
+      'm365.req.3': '<code>msal</code> ve <code>requests</code> kitaplıkları',
+      'm365.config.desc': 'Kimlik bilgilerini ortam değişkeni olarak verin:',
+      'm365.config.note': 'Kullanıcı ve lisans bilgisi betiğin <code>main()</code> fonksiyonunda örnek olarak duruyor. Çalıştırmadan önce kendi değerlerinizle değiştirin.',
+      'm365.code.title': 'Kod',
+      'm365.code.desc': 'Betiğin iki ana fonksiyonu:',
+      'm365.download.script': 'Betiği indir',
+      'm365.download.req': 'requirements.txt dosyasını indir',
+      'm365.code.link': 'Graph API belgeleri: kullanıcı oluşturma',
+      'm365.security.title': 'Güvenlik',
+      'm365.security.1': 'İstemci sırrını koda yazmayın; ortam değişkeninde ya da Key Vault’ta saklayın.',
+      'm365.security.2': 'Uygulamaya yalnızca gereken izinleri verin.',
+      'm365.security.3': 'Üretimde kullanmadan önce hata yönetimi, istek sınırı kontrolü ve kayıt ekleyin.'
     },
 
     en: {
-      /* ── Nav ── */
-      'nav.about': 'About',
+      /* Üst ve alt bölüm (tüm sayfalarda ortak) */
+      'skip': 'Skip to content',
+      'nav.lz': 'Istanbul Local Zone',
       'nav.projects': 'Projects',
+      'nav.site': 'This site',
       'nav.cv': 'CV',
       'nav.contact': 'Contact',
-      'nav.home': 'Home',
-      'nav.faq': 'FAQ',
-
-      /* ── Hero / About ── */
-      'hero.subtitle': 'Designing cloud infrastructure and developing automation solutions.',
-      'visitor.label': 'Visitors: ',
-
-      /* ── Projects ── */
-      'projects.title': 'Projects',
-      'project.lz.name': 'WooCommerce on the AWS Istanbul Local Zone',
-      'project.lz.desc': 'I moved a WooCommerce store from Frankfurt to the AWS Istanbul Local Zone so that customer data stays in Türkiye, then checked with an automated audit whether the data really stays there. The project has three open-source parts:',
-      'project.lz.infra': '<a href="https://github.com/egeeuzun/woocommerce-istanbul-local-zone" target="_blank" rel="noopener">Infrastructure (Terraform)</a>: The same store is deployed twice: on ECS Fargate and RDS in Frankfurt, and, since the Local Zone has no Fargate or RDS, on ECS on EC2 with a self-managed MariaDB 11.8 (encrypted EBS, TLS enforced) in Istanbul. Backups are DLM snapshots that stay inside the zone, and both setups sit behind CloudFront and WAF. In k6 tests from Türkiye, dynamic pages got 37–67% faster (checkout 1045 ms → 529 ms).',
-      'project.lz.image': '<a href="https://github.com/egeeuzun/wordpress-shop-demo" target="_blank" rel="noopener">WordPress image</a>: A demo grocery store packaged as a Docker image for ECS that installs itself in Turkish on startup and seeds synthetic data: 86 products, 150 customers, ~330 orders, ~200 reviews and a national ID (TCKN) on every order as sensitive data to track. The top bar measures and shows, live, the CloudFront edge and the zone serving the request.',
-      'project.lz.guard': '<a href="https://github.com/egeeuzun/residency-guard" target="_blank" rel="noopener">Residency Guard</a>: A read-only audit tool I wrote in Python and boto3. Its 9 rules scan CloudWatch logs for IP, e-mail and TCKN patterns, ECS Exec sessions, NAT egress (VPC Flow Logs and Athena), DNS queries, snapshot copies and backup policies, and produce a ✅ / ⚠️ / ❌ report. The first audit found 12 ❌; after the fixes the result was 15 ✅, 1 ⚠️, 1 ❌ (NAT egress via Frankfurt).',
-      'project.crc.desc': 'An end-to-end cloud infrastructure example combining a static website, API, and database.',
-      'project.m365.name': 'Auto-M365-User-Add',
-      'project.m365.desc': 'Automated M365 user provisioning and licensing workflow using Microsoft Graph API.',
-      'project.langchain.name': 'LangChain Funds Analysis',
-      'project.langchain.desc': 'LLM-powered document analysis with LangChain: structured insights and a question-answering flow over source texts.',
-      'project.iris.name': 'Iris Dataset Analysis',
-      'project.iris.desc': 'Exploratory data analysis and interactive visualization using Plotly.',
-
-      /* ── Contact ── */
-      'contact.title': 'Contact',
-
-      /* ── Footer ── */
-      'footer.about': 'About',
-      'footer.projects': 'Projects',
-      'footer.contact': 'Contact',
+      'nav.menu': 'Menu',
+      'aria.nav': 'Main menu',
+      'aria.themeToggle': 'Turn dark theme on or off',
+      'aria.toc': 'Sections on this page',
+      'toc.title': 'On this page',
+      'footer.pages': 'Pages',
+      'footer.links': 'Links',
       'footer.home': 'Home',
+      'footer.map': 'Site map',
       'footer.faq': 'FAQ',
+      'ui.repo': 'GitHub repository',
 
-      /* ── Aria labels ── */
-      'aria.navToggle': 'Toggle menu',
-      'aria.themeToggle': 'Toggle theme',
-      'aria.langToggle': 'Türkçe\'ye geç',
-
-      /* ── Meta ── */
+      /* Ana sayfa */
       'meta.title': 'Ege Uzun | Cloud & DevOps',
-      'meta.description': 'Ege Uzun — Cloud infrastructure, automation solutions, and DevOps projects.',
+      'meta.description': 'Ege Uzun: cloud infrastructure, automation and DevOps projects.',
+      'hero.subtitle': 'I design cloud infrastructure and build automation.',
+      'hero.lead': 'I moved a store from Frankfurt to the AWS Istanbul Local Zone so that customer data stays in Türkiye. Then I audited whether it really does.',
+      'hero.cta': 'Read the full project',
+      'hero.cv': 'Open CV (PDF)',
 
-      /* ── 404 Page ── */
-      '404.title': '404',
-      '404.desc': 'The page you\'re looking for may have been moved, deleted, or never existed.',
-      '404.home': 'Go to homepage',
+      /* Mesafe figürü */
+      'road.title': 'Where does each part of the store run?',
+      'road.before': 'Before the move',
+      'road.after': 'After the move',
+      'road.group': 'Show the state before or after the move',
+      'road.fra': 'Frankfurt',
+      'road.ist': 'Istanbul',
+      'road.fra.sub': '<span>AWS Region,</span> <span>eu-central-1</span>',
+      'road.ist.sub': '<span>Local Zone,</span> <span>eu-central-1-ist-1a</span>',
+      'road.r1': 'Store servers',
+      'road.r1.b': 'ECS on Fargate',
+      'road.r1.a': 'ECS on EC2',
+      'road.r2': 'Customer database',
+      'road.r2.b': 'RDS MariaDB',
+      'road.r2.a': 'MariaDB 11.8 on EC2',
+      'road.r3': 'Database backups',
+      'road.r3.b': 'RDS, AWS Backup',
+      'road.r3.a': 'EBS snapshots',
+      'road.r4': 'Load balancer',
+      'road.r4.v': 'ALB',
+      'road.r5': 'Product images',
+      'road.r5.v': 'S3',
+      'road.r6': 'Internet egress',
+      'road.r6.v': 'NAT gateway',
+      'road.r7': 'Image registry and secrets',
+      'road.r7.v': 'ECR, SSM',
+      'road.order': 'Time to place an order',
+      'road.was': 'was 1045 ms',
+      'road.note': 'Distance is a straight line between the two city centres, about 1,870 km. Times were measured from Türkiye with k6. The store is a demo and its customer data is synthetic.',
+
+      /* Ana sayfa: projeler ve iletişim */
+      'projects.title': 'Projects',
+      'home.lz.title': 'WooCommerce on the Istanbul Local Zone',
+      'home.lz.text': 'The move is split into three repositories.',
+      'home.lz.infra': '<strong>Infrastructure</strong> Terraform code that deploys the same store in Frankfurt and in Istanbul.',
+      'home.lz.image': '<strong>Demo store</strong> A WordPress image that installs itself on startup and fills itself with synthetic data.',
+      'home.lz.guard': '<strong>Residency Guard</strong> A read-only tool that checks with 9 rules where personal data sits.',
+      'home.lz.link': 'Architecture, measurements and audit results',
+      'home.all': 'All projects',
+      'contact.title': 'Contact',
+      'contact.text': 'E-mail is the easiest way to reach me.',
+      'visitor.label': 'Times this page has been opened:',
+      'visitor.how': 'How is it counted?',
+
+      /* Proje açıklamaları (ana sayfa ve proje dizini) */
+      'project.crc.name': 'Cloud Resume Challenge',
+      'project.crc.desc': 'The site you are looking at: static pages on S3 and CloudFront, a counter on Lambda and DynamoDB.',
+      'project.m365.name': 'Auto-M365-User-Add',
+      'project.m365.desc': 'A Python script that creates Microsoft 365 users and assigns licences through the Microsoft Graph API.',
+      'project.langchain.name': 'French election analysis with LangChain',
+      'project.langchain.desc': 'Loads election results from CSV into SQLite, then turns plain-language questions into SQL and answers them.',
+      'project.iris.name': 'Iris dataset analysis',
+      'project.iris.desc': 'Exploratory analysis, interactive charts and KNN classification on 150 flower measurements.',
+      'project.orbit.name': 'Orbit',
+      'project.orbit.desc': 'A WebView-based browser for Android. It blocks ads with Brave’s adblock-rust engine and translates pages in place.',
+
+      /* Proje dizini */
+      'index.meta.title': 'Projects | Ege Uzun',
+      'index.meta.description': 'Cloud infrastructure, automation, data and app projects by Ege Uzun.',
+      'index.title': 'Projects',
+      'index.lead': 'The code for all of them is public on GitHub. Some have a detailed page on this site.',
+      'index.g1': 'Cloud infrastructure',
+      'index.g2': 'Automation',
+      'index.g3': 'Data and apps',
+      'index.page': 'Detailed page',
+      'index.infra.name': 'woocommerce-istanbul-local-zone',
+      'index.infra.desc': 'Terraform modules that deploy a WooCommerce store in Frankfurt and in the Istanbul Local Zone: network, load balancer, ECS, database, CDN, backups and an audit role.',
+      'index.image.name': 'wordpress-shop-demo',
+      'index.image.desc': 'A demo grocery store packaged for ECS. It fills itself with 86 products, 150 customers, about 330 orders and 200 reviews. Its top bar shows live which CloudFront edge served the request.',
+      'index.guard.name': 'residency-guard',
+      'index.guard.desc': 'Scans an AWS account and reports where every resource holding personal data sits. It changes nothing in the account.',
+      'index.crc.more': 'Read how it runs',
+
+      /* İstanbul Local Zone vaka sayfası */
+      'lz.meta.title': 'WooCommerce on the Istanbul Local Zone | Ege Uzun',
+      'lz.meta.description': 'Moving a WooCommerce store from Frankfurt to the AWS Istanbul Local Zone: architecture, speed measurements and a data residency audit.',
+      'lz.title': 'Moving a store from Frankfurt to Istanbul',
+      'lz.lead': 'The goal was to keep customer data in Türkiye. Moving the servers is only the first half; the second is showing that the data does not leave some other way.',
+      'lz.toc1': 'Why a Local Zone',
+      'lz.toc2': 'What changed',
+      'lz.toc3': 'Speed',
+      'lz.toc4': 'Audit',
+      'lz.toc5': 'The cost',
+      'lz.toc6': 'Repositories',
+      'lz.why.1': 'A Local Zone is a small piece of an AWS Region placed in another city. The one in Istanbul (<code>eu-central-1-ist-1a</code>) belongs to the Frankfurt Region, but its servers and disks are in Istanbul.',
+      'lz.why.2': 'Not every service is available there. EC2, EBS, S3, load balancers and ECS are; RDS, Fargate, EFS and ElastiCache are not. Each missing service had to be replaced with something I run myself.',
+      'lz.why.3': 'The store is Yerel Market, a demo grocery shop I built for this project. Its customers, orders and national ID numbers are made up but look real, so it is possible to track where personal data goes.',
+      'lz.change.intro': 'The same store is deployed to both environments from the same image, so the difference comes only from location and platform. Both sit behind CloudFront and WAF.',
+      'lz.t.part': 'Part',
+      'lz.t.why': 'Why',
+      'lz.t1.p': 'Servers',
+      'lz.t1.f': 'ECS on Fargate',
+      'lz.t1.i': 'ECS on EC2 (C7i / M7i)',
+      'lz.t1.w': 'Fargate does not run in Local Zones. Patching the servers is now my job.',
+      'lz.t2.p': 'Database',
+      'lz.t2.f': 'RDS MariaDB',
+      'lz.t2.i': 'MariaDB 11.8 on EC2, encrypted EBS, TLS enforced',
+      'lz.t2.w': 'RDS is not offered there.',
+      'lz.t3.p': 'Backups',
+      'lz.t3.f': 'RDS backups and AWS Backup',
+      'lz.t3.i': 'Nightly EBS snapshots inside the zone, last 7 kept',
+      'lz.t3.w': 'A normal snapshot would be stored in Frankfurt. The backup has to stay in Istanbul too.',
+      'lz.t4.p': 'Load balancer',
+      'lz.t4.f': 'ALB across two Availability Zones',
+      'lz.t4.i': 'A separate ALB in the zone',
+      'lz.t4.w': 'An ALB cannot mix normal subnets with Local Zone subnets.',
+      'lz.t5.p': 'Product images',
+      'lz.t5.f': 'S3',
+      'lz.t5.i': 'Still S3 in Frankfurt',
+      'lz.t5.w': 'Product photos are not personal data. S3 in the zone is a different bucket type and has not been tried with the media plugin yet.',
+      'lz.speed.fig': 'Time to place an order',
+      'lz.speed.cap': 'Measured from Türkiye with k6. Shorter is better.',
+      'lz.speed.text': 'Placing an order now takes about half the time. Across the dynamic pages the gain is between 37% and 67%.',
+      'lz.speed.text2': 'Not every page gets faster. CloudFront already served cached pages from Istanbul. The gain is on pages that cannot be cached: cart, checkout, my account and the admin panel.',
+      'lz.audit.1': 'Data leaks in ways you do not expect: IP addresses in logs in Frankfurt, old snapshots left behind, plugins that call outside services. Residency Guard scans the account read-only and puts each finding into one of three states.',
+      'lz.audit.2': 'I deliberately built the first version the simplest way, then fixed what the audit found.',
+      'lz.audit.first': 'First audit',
+      'lz.audit.last': 'After the fixes',
+      'lz.audit.fail': 'Outside Türkiye',
+      'lz.audit.warn': 'Needs a manual check',
+      'lz.audit.pass': 'In order',
+      'lz.audit.cap': 'Each mark is one finding. The one violation left is the zone’s internet egress, which goes through Frankfurt. The two reports do not have the same number of findings (30 and 17).',
+      'lz.rules': 'The audit’s 9 rules',
+      'lz.rg1': 'Whether application logs contain IPs, e-mails or national IDs, and where the logs sit',
+      'lz.rg2': 'Where ECS Exec session logs are written',
+      'lz.rg3': 'The zone’s path out to the internet and AWS APIs',
+      'lz.rg4': 'Outside services the application calls, from DNS queries',
+      'lz.rg5': 'The real location of resources tagged to stay in Türkiye',
+      'lz.rg6': 'Untagged copies: EBS and RDS snapshots, AWS Backup recovery points',
+      'lz.rg7': 'Where the ECS tasks handling requests run',
+      'lz.rg8': 'The backup policy’s target and any cross-Region copy',
+      'lz.rg9': 'Where the audit’s own data is kept, and for how long',
+      'lz.legal': 'This is not legal advice and does not claim KVKK compliance. The claim is narrower: the resources that hold personal data are in Türkiye, and an automated audit checks it.',
+      'lz.cost.1': '<strong>One location.</strong> The Local Zone is a single site. If it goes down, so does the store, and the database is a single instance.',
+      'lz.cost.2': '<strong>More work.</strong> No managed database and no Fargate. Servers need updates and backups need testing.',
+      'lz.cost.3': '<strong>What is still in Frankfurt.</strong> The NAT gateway, product images, the image registry, secrets, Terraform state and the AWS management APIs.',
+
+      /* Bu site */
+      'site.meta.title': 'How this site runs | Ege Uzun',
+      'site.meta.description': 'The infrastructure behind egeuzun.me: S3, CloudFront, Lambda, DynamoDB and GitHub Actions.',
+      'site.title': 'How this site runs',
+      'site.lead': 'egeuzun.me is a small AWS project I built for the Cloud Resume Challenge. The pages are plain HTML and no server runs around the clock.',
+      'site.toc1': 'Three paths',
+      'site.toc2': 'The counter',
+      'site.toc3': 'Publishing',
+      'site.toc4': 'Bots',
+      'site.toc5': 'In your browser',
+      'site.p1': 'When a page is opened',
+      'site.p2': 'When the counter goes up',
+      'site.p3': 'When the site is updated',
+      'site.n.browser': 'Browser',
+      'site.n.home': 'Home page',
+      'site.n.cf': 'CloudFront',
+      'site.n.cf.d': 'bot rules run first',
+      'site.n.s3': 'S3',
+      'site.n.s3.d': 'HTML, CSS, JS',
+      'site.n.lambda': 'Lambda',
+      'site.n.lambda.d': 'function URL, eu-west-1',
+      'site.n.ddb': 'DynamoDB',
+      'site.n.ddb.d': 'one item, one number',
+      'site.n.push': 'Push to main',
+      'site.n.gha': 'GitHub Actions',
+      'site.n.gha.d': 'syncs to S3',
+      'site.counter.1': 'Each time the home page opens, a Lambda function adds one to a number in DynamoDB and returns the new value. The increment is a single atomic operation, so two requests arriving together do not overwrite each other.',
+      'site.counter.2': 'It counts page loads, not people: open the page twice and it goes up by two. The function writes nothing but the number to the table.',
+      'site.deploy.1': 'Every push to <code>main</code> starts a GitHub Actions workflow that syncs the repository to S3. There is no build step; the file in the repository is the file that goes live.',
+      'site.deploy.2': 'Some pages have no file extension, so that addresses do not end in <code>.html</code>. S3 cannot tell what type they are, so the workflow sets their content type to <code>text/html</code> afterwards.',
+      'site.deploy.3': 'The CV contains personal details, so it is not in the repository. A separate script uploads it, and the sync leaves that folder alone.',
+      'site.bots.intro': 'A small CloudFront function runs before every request and sorts out bots that identify themselves. The search and AI bots are also listed in <a href="/robots.txt">robots.txt</a>.',
+      'site.bots.who': 'Who',
+      'site.bots.pages': 'Pages',
+      'site.bots.cv': 'CV',
+      'site.bots.open': 'Open',
+      'site.bots.closed': 'Closed',
+      'site.bots.1': 'Visitors, search engines, link previews',
+      'site.bots.2': 'AI search and assistant bots',
+      'site.bots.3': 'Scripts, HTTP libraries, other bots',
+      'site.bots.4': 'AI training crawlers',
+      'site.bots.limit': 'This stops bots that identify themselves honestly. It does not stop a client that pretends to be a browser.',
+      'site.browser.1': 'The site stores only two preferences in your browser: theme and language. Fonts load from Google Fonts, and the chart library on the Iris page loads from jsDelivr.',
+      'site.source': 'Source code of this site',
+
+      /* Site haritası */
+      'map.meta.title': 'Site map | Ege Uzun',
+      'map.meta.description': 'Every page and section on egeuzun.me.',
+      'map.title': 'Site map',
+      'map.home.d': 'Who I am, the move figure, selected projects and contact details.',
+      'map.lz.d': 'Moving the store from Frankfurt to Istanbul.',
+      'map.projects.d': 'All projects, the tools used and repository links.',
+      'map.site.d': 'The AWS setup behind this site.',
+      'map.other': 'At other addresses',
+      'map.faq.d': 'Frequently asked questions',
+
+      /* 404 */
+      '404.meta.title': 'Page not found | Ege Uzun',
+      '404.title': 'This road goes nowhere',
+      '404.desc': 'The page may have moved, been deleted or never existed. Error code 404.',
+      '404.home': 'Go to the home page',
       '404.back': 'Go back',
-      '404.meta.title': '404 — Page Not Found',
+      '404.map': 'See the site map',
 
-
-      /* ── Iris Page ── */
-      'iris.title': 'Iris Dataset Analysis & Visualization',
-      'iris.desc': 'The Iris dataset contains sepal/petal length and width measurements for three iris species (setosa, versicolor, virginica).',
-      'iris.data.title': 'Data Loading & Exploration',
-      'iris.data.desc': 'The page automatically loads the local <code>data/iris.csv</code> file.',
-      'iris.data.rows': 'First Rows',
-      'iris.charts.title': 'Visualizations',
-      'iris.model.title': 'Modeling with Python (KNN)',
-      'iris.model.desc': 'Below is an example training-evaluation flow with a KNN classifier. A downloadable Jupyter notebook is also available.',
-      'iris.download.notebook': 'Download Jupyter Notebook',
+      /* Iris */
+      'iris.meta.title': 'Iris dataset analysis | Ege Uzun',
+      'iris.meta.description': 'Exploratory analysis, interactive charts and a KNN model on the Iris dataset.',
+      'iris.title': 'Iris dataset analysis',
+      'iris.desc': 'Sepal and petal measurements of fifty flowers from each of three iris species (setosa, versicolor, virginica). Setosa is easy to tell apart; the other two overlap.',
+      'iris.data.title': 'Data',
+      'iris.data.desc': 'Measurements are in centimetres and are read from <a href="/data/iris.csv" download>iris.csv</a> when the page opens.',
+      'iris.data.rows': 'First 10 rows',
+      'iris.summary': 'Summary statistics',
+      'iris.col.feature': 'Measurement',
+      'iris.col.n': 'Count',
+      'iris.col.mean': 'Mean',
+      'iris.col.std': 'Std. dev.',
+      'iris.col.min': 'Min',
+      'iris.col.max': 'Max',
+      'iris.col.species': 'Species',
+      'iris.sl': 'Sepal length',
+      'iris.sw': 'Sepal width',
+      'iris.pl': 'Petal length',
+      'iris.pw': 'Petal width',
+      'iris.freq': 'Number of flowers',
+      'iris.vs1': 'Sepal: length and width',
+      'iris.vs2': 'Petal: length and width',
+      'iris.charts.title': 'Charts',
+      'iris.charts.desc': 'Petal size separates the species most clearly. Click a name in the legend to hide that species.',
+      'iris.model.title': 'Classification',
+      'iris.model.desc': 'In the notebook, three models were trained on 70% of the data and tested on the remaining 45 flowers. With a test set this small, one flower moves the result by about 2 points.',
+      'iris.model.name': 'Model',
+      'iris.model.acc': 'Accuracy (%)',
+      'iris.model.lr': 'Logistic regression',
+      'iris.model.knn': 'KNN (5 neighbours)',
+      'iris.model.dt': 'Decision tree',
+      'iris.code.title': 'KNN example',
+      'iris.code.1': '# Load the dataset',
+      'iris.code.2': '# Separate features and label',
+      'iris.code.3': '# Split into training and test sets',
+      'iris.code.4': '# Scale',
+      'iris.code.5': '# Train and evaluate',
+      'iris.download.notebook': 'Download the analysis notebook',
+      'iris.download.knn': 'Download the KNN notebook',
       'iris.download.colab': 'Open in Colab',
-      'iris.meta.title': 'Iris Dataset Analysis & Visualization',
-      'iris.meta.description': 'Exploratory analysis, Plotly visualization, and KNN modeling on the Iris dataset.',
+      'iris.error': 'The data could not be loaded. Try refreshing the page.',
+      'iris.error.charts': 'The chart library could not be loaded. The data is in the tables above.',
 
-      /* ── Auto-M365 Page ── */
-      'm365.title': 'Auto‑M365‑User‑Add',
-      'm365.subtitle': 'Automated user provisioning and license assignment script using Microsoft Graph API.',
-      'm365.summary.title': 'Summary',
-      'm365.summary.text': 'This tool accesses the Microsoft Graph API using Azure AD application credentials (Client Credentials flow) to create new users and assign licenses.',
-      'm365.download.script': 'Download Python script',
-      'm365.requirements.title': 'Requirements',
-      'm365.req.1': 'Python 3.8+',
-      'm365.req.2': 'Azure AD application (App registration) and required Graph permissions',
-      'm365.config.title': 'Configuration',
-      'm365.config.desc': 'Set credentials as environment variables:',
-      'm365.config.note': 'Sample user and license data is included in the script; you can extend it to read from JSON.',
-      'm365.code.title': 'Sample Code',
-      'm365.code.more': 'Learn more:',
-      'm365.code.link': 'Graph API — Create User',
-      'm365.security.title': 'Security Notes',
-      'm365.security.1': 'Store client secrets securely (.env/KeyVault); never hardcode them.',
-      'm365.security.2': 'Grant application permissions following the least privilege principle.',
-      'm365.security.3': 'Add error handling, rate limiting, and logging for production use.',
-      'm365.meta.title': 'Auto‑M365‑User‑Add — Automated User Provisioning',
-      'm365.meta.description': 'Automated M365 user provisioning and license assignment using Microsoft Graph API.',
+      /* Auto-M365-User-Add */
+      'm365.meta.title': 'Auto-M365-User-Add | Ege Uzun',
+      'm365.meta.description': 'A Python script that creates Microsoft 365 users and assigns licences through the Microsoft Graph API.',
+      'm365.title': 'Auto-M365-User-Add',
+      'm365.subtitle': 'Creates a new Microsoft 365 user and assigns a licence. It puts two steps usually done by hand in the admin centre into one script.',
+      'm365.how.title': 'How it works',
+      'm365.how.1': 'Gets an access token with the credentials of an Azure AD application (client credentials flow).',
+      'm365.how.2': 'Creates the user with a request to <code>/users</code> on the Graph API.',
+      'm365.how.3': 'Calls <code>assignLicense</code> with the returned user ID to assign the licence.',
+      'm365.setup.title': 'Setup',
+      'm365.req.1': 'Python 3.8 or newer',
+      'm365.req.2': 'An app registration in Azure AD with the required Graph permissions',
+      'm365.req.3': 'The <code>msal</code> and <code>requests</code> libraries',
+      'm365.config.desc': 'Set the credentials as environment variables:',
+      'm365.config.note': 'User and licence details are sample values in the script’s <code>main()</code> function. Replace them with your own before running it.',
+      'm365.code.title': 'Code',
+      'm365.code.desc': 'The script’s two main functions:',
+      'm365.download.script': 'Download the script',
+      'm365.download.req': 'Download requirements.txt',
+      'm365.code.link': 'Graph API docs: create user',
+      'm365.security.title': 'Security',
+      'm365.security.1': 'Do not put the client secret in the code; keep it in an environment variable or Key Vault.',
+      'm365.security.2': 'Give the application only the permissions it needs.',
+      'm365.security.3': 'Add error handling, rate limiting and logging before using it in production.'
     }
   };
 
-  /* ══════════════════════════════════════════
-     Language Detection & Storage
-     ══════════════════════════════════════════ */
+  /* ── Dil seçimi: önce kayıtlı tercih, sonra tarayıcı dili ── */
   function detectLanguage() {
-    // 1. Check localStorage
-    var stored = localStorage.getItem('lang');
+    var stored = null;
+    try { stored = localStorage.getItem('lang'); } catch (e) { /* depolama kapalı */ }
     if (stored && translations[stored]) return stored;
+    return (navigator.language || 'tr').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en';
+  }
 
-    // 2. Check browser / device language
-    var browserLang = (navigator.language || navigator.userLanguage || 'tr').toLowerCase();
-    if (browserLang.startsWith('tr')) return 'tr';
-    return 'en';
+  var currentLang = detectLanguage();
+
+  function t(key) {
+    var value = translations[currentLang][key];
+    return value === undefined ? key : value;
+  }
+
+  /* ── Çevirileri sayfaya uygula ──
+     data-i18n: içerik · data-i18n-aria: aria-label · data-i18n-content: meta content */
+  function applyTranslations() {
+    var dict = translations[currentLang];
+
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var value = dict[el.getAttribute('data-i18n')];
+      if (value === undefined) return;
+      if (value.indexOf('<') !== -1) el.innerHTML = value;
+      else el.textContent = value;
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      var value = dict[el.getAttribute('data-i18n-aria')];
+      if (value !== undefined) el.setAttribute('aria-label', value);
+    });
+    document.querySelectorAll('[data-i18n-content]').forEach(function (el) {
+      var value = dict[el.getAttribute('data-i18n-content')];
+      if (value !== undefined) el.setAttribute('content', value);
+    });
   }
 
   function setLanguage(lang) {
     if (!translations[lang]) return;
-    localStorage.setItem('lang', lang);
+    currentLang = lang;
+    try { localStorage.setItem('lang', lang); } catch (e) { /* depolama kapalı */ }
     document.documentElement.setAttribute('lang', lang);
-    applyTranslations(lang);
-    updateLangToggle(lang);
-    updateMetaTags(lang);
-  }
+    applyTranslations();
 
-  /* ══════════════════════════════════════════
-     Apply Translations to DOM
-     ══════════════════════════════════════════ */
-  function applyTranslations(lang) {
-    var dict = translations[lang];
-
-    // Text content via data-i18n
-    document.querySelectorAll('[data-i18n]').forEach(function (el) {
-      var key = el.getAttribute('data-i18n');
-      if (dict[key] !== undefined) {
-        // Some translations may include HTML (e.g. <code> tags)
-        if (dict[key].indexOf('<') !== -1) {
-          el.innerHTML = dict[key];
-        } else {
-          el.textContent = dict[key];
-        }
-      }
-    });
-
-    // Aria labels via data-i18n-aria
-    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
-      var key = el.getAttribute('data-i18n-aria');
-      if (dict[key] !== undefined) {
-        el.setAttribute('aria-label', dict[key]);
-      }
-    });
-
-    // Title via data-i18n-title (for the <title> tag)
-    document.querySelectorAll('[data-i18n-title]').forEach(function (el) {
-      var key = el.getAttribute('data-i18n-title');
-      if (dict[key] !== undefined) {
-        document.title = dict[key];
-      }
-    });
-
-    // Visitor count locale
-    var visitorEl = document.getElementById('visitorCount');
-    if (visitorEl && visitorEl.textContent !== '—' && visitorEl.textContent !== '-') {
-      var num = parseInt(visitorEl.textContent.replace(/[^\d]/g, ''), 10);
-      if (!isNaN(num)) {
-        visitorEl.textContent = num.toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US');
-      }
-    }
-  }
-
-  /* ══════════════════════════════════════════
-     Update <meta> Tags
-     ══════════════════════════════════════════ */
-  function updateMetaTags(lang) {
-    var dict = translations[lang];
-
-    // Update page title from data-i18n-title if present
-    var titleEl = document.querySelector('[data-i18n-title]');
-    if (titleEl) {
-      var titleKey = titleEl.getAttribute('data-i18n-title');
-      if (dict[titleKey]) document.title = dict[titleKey];
-    }
-
-    // Update meta description
-    var descEl = document.querySelector('meta[name="description"]');
-    var descMarker = document.querySelector('[data-i18n-meta-desc]');
-    if (descEl && descMarker) {
-      var descKey = descMarker.getAttribute('data-i18n-meta-desc');
-      if (dict[descKey]) descEl.setAttribute('content', dict[descKey]);
-    }
-  }
-
-  /* ══════════════════════════════════════════
-     Language Toggle Button
-     ══════════════════════════════════════════ */
-  function updateLangToggle(lang) {
+    // Düğme, geçilecek dili gösterir.
     var btn = document.getElementById('langToggle');
-    if (!btn) return;
-
-    var flagTR = btn.querySelector('.flag-tr');
-    var flagEN = btn.querySelector('.flag-en');
-
-    if (lang === 'tr') {
-      // Currently TR → show EN flag (click to switch to EN)
-      if (flagTR) flagTR.style.display = 'none';
-      if (flagEN) flagEN.style.display = 'block';
-      btn.setAttribute('aria-label', 'Switch to English');
-    } else {
-      // Currently EN → show TR flag (click to switch to TR)
-      if (flagTR) flagTR.style.display = 'block';
-      if (flagEN) flagEN.style.display = 'none';
-      btn.setAttribute('aria-label', 'Türkçe\'ye geç');
+    if (btn) {
+      btn.textContent = lang === 'tr' ? 'EN' : 'TR';
+      btn.setAttribute('lang', lang === 'tr' ? 'en' : 'tr');
+      btn.setAttribute('aria-label', lang === 'tr' ? 'EN, switch to English' : 'TR, Türkçeye geç');
     }
+    document.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
   }
 
-  /* ══════════════════════════════════════════
-     Initialization
-     ══════════════════════════════════════════ */
-  var currentLang = detectLanguage();
-
-  // Wait for DOM ready
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
-
-  function init() {
-    // Set initial language
-    setLanguage(currentLang);
-
-    // Bind toggle click
-    var langBtn = document.getElementById('langToggle');
-    if (langBtn) {
-      langBtn.addEventListener('click', function () {
-        var now = localStorage.getItem('lang') || currentLang;
-        var next = now === 'tr' ? 'en' : 'tr';
-        setLanguage(next);
-      });
-    }
-  }
-
-  // Expose for script.js visitor count locale
-  window.__i18nGetLang = function () {
-    return localStorage.getItem('lang') || currentLang;
+  // script.js ve iris.js için
+  window.i18n = {
+    t: t,
+    lang: function () { return currentLang; },
+    locale: function () { return currentLang === 'tr' ? 'tr-TR' : 'en-US'; }
   };
+
+  // defer ile yüklenir; DOM bu noktada hazır.
+  setLanguage(currentLang);
+  var langBtn = document.getElementById('langToggle');
+  if (langBtn) {
+    langBtn.addEventListener('click', function () {
+      setLanguage(currentLang === 'tr' ? 'en' : 'tr');
+    });
+  }
 })();
