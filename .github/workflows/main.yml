@@ -31,6 +31,6 @@ jobs:
 
     - name: Fix content-type for extensionless pages
       run: |
-        for f in site/iris site/auto-m365-user-add; do
+        for f in site/iris site/auto-m365-user-add site/local-zone site/projeler site/bu-site site/site-haritasi; do
           aws s3 cp "$f" "s3://ege2-cloud-resume-challenge/$f" --content-type "text/html"
         done
