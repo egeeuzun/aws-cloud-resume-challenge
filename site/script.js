@@ -43,6 +43,71 @@
     });
   }
 
+  /* ── "Bu sayfada" listesi: okunan bölümü vurgula ── */
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  if (tocLinks.length) {
+    var tocItems = tocLinks.map(function (a) {
+      return { link: a, section: document.getElementById(a.getAttribute('href').slice(1)) };
+    }).filter(function (item) { return item.section; });
+    var clicked = null;
+    var queued = false;
+
+    // Dar ekranda liste, okunan bölümün adını gösteren açılır bir çubuğa dönüşür.
+    var toc = document.querySelector('.toc');
+    var tocBar = document.createElement('button');
+    tocBar.type = 'button';
+    tocBar.className = 'toc-bar';
+    tocBar.innerHTML = '<span class="toc-num"></span><span class="toc-now"></span>' +
+      '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+    toc.insertBefore(tocBar, toc.firstChild);
+    toc.classList.add('has-bar');
+    var setToc = function (open) {
+      toc.classList.toggle('open', open);
+      tocBar.setAttribute('aria-expanded', String(open));
+    };
+    setToc(false);
+    tocBar.addEventListener('click', function () { setToc(!toc.classList.contains('open')); });
+    document.addEventListener('click', function (e) { if (!toc.contains(e.target)) setToc(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && toc.classList.contains('open')) { setToc(false); tocBar.focus(); }
+    });
+
+    var markSection = function () {
+      queued = false;
+      var view = window.innerHeight;
+      var left = root.scrollHeight - view - window.scrollY;
+      // Çizgi ekranın üst üçte birinde durur; sayfa sonunda aşağı iner ki kısa son bölümler de seçilebilsin.
+      var line = Math.max(view * 0.3, view - left);
+      var current = tocItems[0];
+      tocItems.forEach(function (item) {
+        if (item.section.getBoundingClientRect().top <= line) current = item;
+      });
+      if (clicked) current = clicked;
+      tocItems.forEach(function (item) {
+        if (item === current) item.link.setAttribute('aria-current', 'location');
+        else item.link.removeAttribute('aria-current');
+      });
+      tocBar.children[0].textContent = String(tocItems.indexOf(current) + 1).padStart(2, '0');
+      tocBar.children[1].textContent = current.link.textContent;
+    };
+    var queueMark = function () {
+      if (!queued) { queued = true; requestAnimationFrame(markSection); }
+    };
+
+    // Tıklanan bölüm, ziyaretçi kendisi kaydırana kadar seçili kalır.
+    ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(function (type) {
+      window.addEventListener(type, function () { clicked = null; }, { passive: true });
+    });
+    tocItems.forEach(function (item) {
+      item.link.addEventListener('click', function () { clicked = item; setToc(false); queueMark(); });
+    });
+    window.addEventListener('scroll', queueMark, { passive: true });
+    window.addEventListener('resize', queueMark);
+    window.addEventListener('load', queueMark);
+    document.addEventListener('langchange', queueMark);
+    markSection();
+  }
+
   /* ── 404: geri dön ── */
   var backBtn = document.querySelector('[data-back]');
   if (backBtn) backBtn.addEventListener('click', function () { history.back(); });
