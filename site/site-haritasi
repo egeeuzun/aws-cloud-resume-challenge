@@ -96,7 +96,7 @@
         <h2><a href="/bu-site" data-i18n="nav.site">Bu site</a></h2>
         <div>
           <p data-i18n="map.site.d">Bu sitenin AWS altyapısı.</p>
-          <ul><li><a href="/bu-site#yollar" data-i18n="site.toc1">Üç yol</a></li><li><a href="/bu-site#sayac" data-i18n="site.toc2">Sayaç</a></li><li><a href="/bu-site#yayin" data-i18n="site.toc3">Yayınlama</a></li><li><a href="/bu-site#botlar" data-i18n="site.toc4">Botlar</a></li><li><a href="/bu-site#tarayici" data-i18n="site.toc5">Tarayıcınızda</a></li></ul>
+          <ul><li><a href="/bu-site#yollar" data-i18n="site.toc1">Üç yol</a></li><li><a href="/bu-site#sayac" data-i18n="site.toc2">Sayaç</a></li><li><a href="/bu-site#yayin" data-i18n="site.toc3">Yayınlama</a></li><li><a href="/bu-site#tarayici" data-i18n="site.toc5">Tarayıcınızda</a></li></ul>
         </div>
       </li>
       <li>

@@ -67,27 +67,16 @@
           <li><a href="#yollar" data-i18n="site.toc1">Üç yol</a></li>
           <li><a href="#sayac" data-i18n="site.toc2">Sayaç</a></li>
           <li><a href="#yayin" data-i18n="site.toc3">Yayınlama</a></li>
-          <li><a href="#botlar" data-i18n="site.toc4">Botlar</a></li>
           <li><a href="#tarayici" data-i18n="site.toc5">Tarayıcınızda</a></li>
         </ul>
       </nav>
       <div class="prose">
         <section id="yollar">
           <h2 data-i18n="site.toc1">Üç yol</h2>
-          <div class="paths">
-            <div class="path">
-              <h3 data-i18n="site.p1">Bir sayfa açıldığında</h3>
-              <ol class="steps"><li><strong data-i18n="site.n.browser">Tarayıcı</strong></li><li><strong data-i18n="site.n.cf">CloudFront</strong><span data-i18n="site.n.cf.d">önce bot kuralları çalışır</span></li><li><strong data-i18n="site.n.s3">S3</strong><span data-i18n="site.n.s3.d">HTML, CSS, JS</span></li></ol>
-            </div>
-            <div class="path">
-              <h3 data-i18n="site.p2">Sayaç arttığında</h3>
-              <ol class="steps"><li><strong data-i18n="site.n.home">Ana sayfa</strong></li><li><strong data-i18n="site.n.lambda">Lambda</strong><span data-i18n="site.n.lambda.d">fonksiyon URL’si, eu-west-1</span></li><li><strong data-i18n="site.n.ddb">DynamoDB</strong><span data-i18n="site.n.ddb.d">tek kayıt, tek sayı</span></li></ol>
-            </div>
-            <div class="path">
-              <h3 data-i18n="site.p3">Site güncellendiğinde</h3>
-              <ol class="steps"><li><strong data-i18n="site.n.push">main dalına push</strong></li><li><strong data-i18n="site.n.gha">GitHub Actions</strong><span data-i18n="site.n.gha.d">S3 ile eşitler</span></li><li><strong data-i18n="site.n.s3">S3</strong></li></ol>
-            </div>
-          </div>
+          <figure class="drawing">
+            <div class="table-scroll"><a href="/img/bu-site-tr.png" lang="tr" class="only-tr" aria-label="egeuzun.me mimarisi: ziyaretçi CloudFront üzerinden S3’teki sayfaları açar, tarayıcı sayaç için Lambda ve DynamoDB’ye gider, GitHub Actions dosyaları S3 ile eşitler. Tam boy açılır."><img src="/img/bu-site-tr.png" width="2800" height="1560" alt="" loading="lazy" /></a><a href="/img/bu-site-en.png" lang="en" class="only-en" aria-label="egeuzun.me architecture: visitors open pages stored in S3 through CloudFront, the browser calls Lambda and DynamoDB for the counter, and GitHub Actions syncs files to S3. Opens full size."><img src="/img/bu-site-en.png" width="2800" height="1560" alt="" loading="lazy" /></a></div>
+            <figcaption class="note" data-i18n="site.draw.cap">Tam boy açmak için çizime tıklayın.</figcaption>
+          </figure>
         </section>
 
         <section id="sayac">
@@ -101,21 +90,6 @@
           <p data-i18n="site.deploy.1"><code>main</code> dalına gelen her push, depoyu S3 ile eşitleyen bir GitHub Actions akışını başlatır. Derleme adımı yok; depodaki dosya neyse yayına giden de o.</p>
           <p data-i18n="site.deploy.2">Adreslerin sonunda <code>.html</code> olmaması için bazı sayfalar uzantısız duruyor. S3 bunların türünü bilemediği için akış, içerik türünü sonradan <code>text/html</code> yapıyor.</p>
           <p data-i18n="site.deploy.3">CV kişisel bilgi içerdiği için depoda değil. Ayrı bir betikle yükleniyor ve eşitleme sırasında o klasöre dokunulmuyor.</p>
-        </section>
-
-        <section id="botlar">
-          <h2 data-i18n="site.toc4">Botlar</h2>
-          <p data-i18n="site.bots.intro">CloudFront’ta her istekten önce çalışan küçük bir fonksiyon, kendini tanıtan botları ayırır. Arama ve yapay zekâ botlarının listesi <a href="/robots.txt">robots.txt</a> dosyasında da var.</p>
-          <table class="access">
-            <thead><tr><th scope="col" data-i18n="site.bots.who">Kim</th><th scope="col" data-i18n="site.bots.pages">Sayfalar</th><th scope="col" data-i18n="site.bots.cv">CV</th></tr></thead>
-            <tbody>
-            <tr><th scope="row" data-i18n="site.bots.1">Ziyaretçiler, arama motorları, bağlantı önizlemeleri</th><td class="st-pass"><span data-i18n="site.bots.open">Açık</span></td><td class="st-pass"><span data-i18n="site.bots.open">Açık</span></td></tr>
-            <tr><th scope="row" data-i18n="site.bots.2">Yapay zekâ arama ve asistan botları</th><td class="st-pass"><span data-i18n="site.bots.open">Açık</span></td><td class="st-fail"><span data-i18n="site.bots.closed">Kapalı</span></td></tr>
-            <tr><th scope="row" data-i18n="site.bots.3">Betikler, HTTP kütüphaneleri, diğer botlar</th><td class="st-pass"><span data-i18n="site.bots.open">Açık</span></td><td class="st-fail"><span data-i18n="site.bots.closed">Kapalı</span></td></tr>
-            <tr><th scope="row" data-i18n="site.bots.4">Yapay zekâ eğitim tarayıcıları</th><td class="st-fail"><span data-i18n="site.bots.closed">Kapalı</span></td><td class="st-fail"><span data-i18n="site.bots.closed">Kapalı</span></td></tr>
-            </tbody>
-          </table>
-          <p class="note" data-i18n="site.bots.limit">Bu kural kendini dürüstçe tanıtan botları durdurur. Kendini tarayıcı gibi gösteren bir istemciyi durdurmaz.</p>
         </section>
 
         <section id="tarayici">

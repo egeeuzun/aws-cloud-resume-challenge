@@ -56,8 +56,8 @@
 
   <main id="icerik" class="wrap" tabindex="-1">
     <header class="page-head">
-      <h1 data-i18n="lz.title">Bir mağazayı Frankfurt’tan İstanbul’a taşımak</h1>
-      <p class="lead" data-i18n="lz.lead">Amaç müşteri verisini Türkiye’de tutmaktı. Sunucuları taşımak bunun yalnızca ilk yarısı; ikinci yarısı, verinin başka yollardan dışarı çıkmadığını göstermek.</p>
+      <h1 data-i18n="lz.title">İstanbul Local Zone’da WooCommerce</h1>
+      <p class="lead" data-i18n="lz.lead">Demo bir mağazayı, müşteri verisi Türkiye’de kalsın diye Frankfurt’tan İstanbul’a taşıdım.</p>
     </header>
 
     <div class="with-toc">
@@ -65,23 +65,56 @@
         <p data-i18n="toc.title">Bu sayfada</p>
         <ul>
           <li><a href="#neden" data-i18n="lz.toc1">Neden Local Zone</a></li>
-          <li><a href="#degisen" data-i18n="lz.toc2">Ne değişti</a></li>
-          <li><a href="#hiz" data-i18n="lz.toc3">Hız</a></li>
-          <li><a href="#denetim" data-i18n="lz.toc4">Denetim</a></li>
-          <li><a href="#bedel" data-i18n="lz.toc5">Bedeli</a></li>
-          <li><a href="#depolar" data-i18n="lz.toc6">Depolar</a></li>
+          <li><a href="#once" data-i18n="lz.toc2">Önce: Frankfurt</a></li>
+          <li><a href="#sonra" data-i18n="lz.toc3">Sonra: İstanbul</a></li>
+          <li><a href="#degisen" data-i18n="lz.toc4">Ne değişti</a></li>
+          <li><a href="#veri" data-i18n="lz.toc5">Veri nerede</a></li>
+          <li><a href="#hiz" data-i18n="lz.toc6">Hız</a></li>
+          <li><a href="#denetim" data-i18n="lz.toc7">Denetim</a></li>
+          <li><a href="#bedel" data-i18n="lz.toc8">Bedeli</a></li>
+          <li><a href="#depolar" data-i18n="lz.toc9">Depolar</a></li>
         </ul>
       </nav>
       <div class="prose">
         <section id="neden">
           <h2 data-i18n="lz.toc1">Neden Local Zone</h2>
-          <p data-i18n="lz.why.1">Local Zone, bir AWS bölgesinin başka bir şehre yerleştirilmiş küçük bir parçası. İstanbul’daki (<code>eu-central-1-ist-1a</code>) Frankfurt bölgesine bağlı, ama sunucuları ve diskleri İstanbul’da.</p>
-          <p data-i18n="lz.why.2">Orada her servis yok. EC2, EBS, S3, yük dengeleyici ve ECS var; RDS, Fargate, EFS ve ElastiCache yok. Eksik olan her servisin yerine kendi işlettiğim bir şey koymam gerekti.</p>
+          <p data-i18n="lz.why.1">AWS’nin Türkiye’de tam bir bölgesi yok, ama İstanbul’da bir Local Zone’u var. Local Zone, bir AWS bölgesinin başka bir şehre yerleştirilmiş küçük bir parçası. İstanbul’daki (<code>eu-central-1-ist-1a</code>) Frankfurt bölgesine bağlı, ama sunucuları ve diskleri İstanbul’da.</p>
+          <p data-i18n="lz.why.2">Orada her servis yok. Sunucu (EC2), disk (EBS), yük dengeleyici (ALB), konteyner yönetimi (ECS) ve S3’ün farklı bir türü var. Yönetilen veritabanı (RDS), sunucusuz konteyner (Fargate), paylaşılan dosya sistemi (EFS) ve yönetilen önbellek (ElastiCache) yok. Mağazanın kullandığı eksik servislerin yerine kendi işlettiğim bir şey koymam gerekti.</p>
           <p data-i18n="lz.why.3">Taşınan mağaza Yerel Market, bu proje için hazırladığım demo market. Müşterileri, siparişleri ve kimlik numaraları uydurma ama gerçeğine benziyor. Böylece kişisel verinin nereye gittiği izlenebiliyor.</p>
         </section>
 
+        <section id="once">
+          <h2 data-i18n="lz.toc2">Önce: Frankfurt</h2>
+          <p data-i18n="lz.fra.intro">Başlangıç düzeni bu. Mağazanın tamamı Frankfurt’ta ve işletme yükünün çoğu AWS’de: sunucu yok, veritabanını ve yedeklerini AWS yönetiyor.</p>
+          <figure class="drawing">
+            <div class="table-scroll"><a href="/img/local-zone-frankfurt.png" data-i18n-aria="lz.draw.fra.alt" aria-label="Frankfurt mimarisi: CloudFront ve WAF, iki erişilebilirlik alanına yayılan ALB, iki Fargate task, tek alanda RDS MariaDB ve bölgesel servisler. Tam boy açılır."><img src="/img/local-zone-frankfurt.png" width="3424" height="1942" alt="" loading="lazy" /></a></div>
+            <figcaption class="note" data-i18n="lz.draw.fra.cap">Tam boy açmak için çizime tıklayın.</figcaption>
+          </figure>
+          <p data-i18n="lz.fra.after">Erişilebilirlik alanı, aynı bölgede ayrı duran veri merkezi demek. Burada iki tane kullanılıyor (<code>eu-central-1a</code> ve <code>1b</code>). Veritabanının olmadığı alan durursa mağaza çalışmaya devam eder; veritabanı ise yalnızca birinde.</p>
+          <p data-i18n="lz.fra.problem">Sorun şu: ad, adres, telefon, kimlik numarası, bunların yedekleri ve ziyaretçi IP’leri Almanya’da duruyor.</p>
+        </section>
+
+        <section id="sonra">
+          <h2 data-i18n="lz.toc3">Sonra: İstanbul</h2>
+          <p data-i18n="lz.ist.intro">Müşteri verisini saklayan her parça ve mağazanın sunucuları yeşil çerçeveye, İstanbul’a geçti.</p>
+          <figure class="drawing">
+            <div class="table-scroll"><a href="/img/local-zone-istanbul.png" data-i18n-aria="lz.draw.ist.alt" aria-label="İstanbul Local Zone mimarisi: CloudFront ve WAF, Local Zone içinde ALB, EC2 üzerinde ECS ve MariaDB; Frankfurt’ta NAT gateway, S3, ECR, SSM ve CloudWatch. Tam boy açılır."><img src="/img/local-zone-istanbul.png" width="3422" height="1944" alt="" loading="lazy" /></a></div>
+            <figcaption class="note" data-i18n="lz.draw.ist.cap">Çizim denetimden önceki ilk sürümü gösteriyor. Kırmızı log oku artık yok: loglar İstanbul’daki sunucunun diskinde kalıyor. Kırmızı NAT yolu ise hâlâ geçerli. Tam boy açmak için çizime tıklayın.</figcaption>
+          </figure>
+          <h3 data-i18n="lz.ist.path">İsteğin yolu</h3>
+          <ol>
+            <li data-i18n="lz.p1"><strong>Müşteri</strong> sayfayı açar ya da siparişi gönderir. Bağlantı HTTPS ile şifrelidir.</li>
+            <li data-i18n="lz.p2"><strong>CloudFront</strong> isteği karşılar. Türkiye’den gelen istek normalde İstanbul’daki noktaya düşer, ama AWS bunu garanti etmez. WAF bilinen saldırı kalıplarını engeller, yönetim paneline yalnızca izin verilen IP’leri alır. Görsel ve CSS dosyaları önbellekten döner; sayfalar her seferinde sunucudan gelir.</li>
+            <li data-i18n="lz.p3"><strong>Yük dengeleyici</strong> isteği alır. Yalnızca CloudFront’un adreslerinden gelen bağlantıyı kabul eder; ziyaretçiler ona doğrudan bağlanamaz.</li>
+            <li data-i18n="lz.p4"><strong>WordPress</strong> sayfayı hazırlar. İki kopyası çalışır. Kapalı bir alt ağda durdukları için internetten doğrudan ulaşılamaz.</li>
+            <li data-i18n="lz.p5"><strong>MariaDB</strong> siparişi kaydeder. Yalnızca WordPress bağlanabilir, bağlantı TLS ile şifrelidir.</li>
+            <li data-i18n="lz.p6"><strong>Gece yedeği</strong> veritabanı diskini Local Zone’un içinde kopyalar.</li>
+          </ol>
+          <p data-i18n="lz.ist.nat">Cevap aynı yoldan geri döner; NAT gateway’den geçmez. Oradan yalnızca sunucuların kendi başlattığı bağlantılar çıkar: imajı indirmek, parolaları okumak, güncelleme almak. Bu yol hâlâ Frankfurt’tan geçiyor, çünkü İstanbul’da NAT gateway kullanılıp kullanılamadığını henüz doğrulamadım.</p>
+        </section>
+
         <section id="degisen">
-          <h2 data-i18n="lz.toc2">Ne değişti</h2>
+          <h2 data-i18n="lz.toc4">Ne değişti</h2>
           <p data-i18n="lz.change.intro">Aynı mağaza iki ortama da aynı imajla kuruluyor. Fark yalnızca yerden ve platformdan geliyor. İki ortamın da önünde CloudFront ve WAF var.</p>
           <table class="compare" role="table">
             <thead role="rowgroup">
@@ -96,20 +129,20 @@
             <tr role="row">
               <th role="rowheader" scope="row" data-i18n="lz.t1.p">Sunucular</th>
               <td role="cell" class="in-fra"><span class="cell-label" data-i18n="road.fra">Frankfurt</span><span data-i18n="lz.t1.f">ECS, Fargate</span></td>
-              <td role="cell" class="in-ist"><span class="cell-label" data-i18n="road.ist">İstanbul</span><span data-i18n="lz.t1.i">ECS, EC2 (C7i / M7i)</span></td>
+              <td role="cell" class="in-ist"><span class="cell-label" data-i18n="road.ist">İstanbul</span><span data-i18n="lz.t1.i">ECS, EC2 (<code>m7i.large</code>)</span></td>
               <td role="cell" class="why" data-i18n="lz.t1.w">Fargate Local Zone’da çalışmıyor. Sunucuları güncellemek artık bana düşüyor.</td>
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row" data-i18n="lz.t2.p">Veritabanı</th>
               <td role="cell" class="in-fra"><span class="cell-label" data-i18n="road.fra">Frankfurt</span><span data-i18n="lz.t2.f">RDS MariaDB</span></td>
-              <td role="cell" class="in-ist"><span class="cell-label" data-i18n="road.ist">İstanbul</span><span data-i18n="lz.t2.i">EC2’de MariaDB 11.8, şifreli EBS, zorunlu TLS</span></td>
+              <td role="cell" class="in-ist"><span class="cell-label" data-i18n="road.ist">İstanbul</span><span data-i18n="lz.t2.i">EC2’de MariaDB, şifreli disk, zorunlu TLS</span></td>
               <td role="cell" class="why" data-i18n="lz.t2.w">RDS orada sunulmuyor.</td>
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row" data-i18n="lz.t3.p">Yedekler</th>
               <td role="cell" class="in-fra"><span class="cell-label" data-i18n="road.fra">Frankfurt</span><span data-i18n="lz.t3.f">RDS yedekleri ve AWS Backup</span></td>
               <td role="cell" class="in-ist"><span class="cell-label" data-i18n="road.ist">İstanbul</span><span data-i18n="lz.t3.i">Her gece EBS snapshot, zone içinde, son 7 kopya</span></td>
-              <td role="cell" class="why" data-i18n="lz.t3.w">Normal bir snapshot Frankfurt’a yazılırdı. Yedeğin de İstanbul’da kalması gerekiyor.</td>
+              <td role="cell" class="why" data-i18n="lz.t3.w">Ayarda yer belirtilmezse snapshot Frankfurt’a yazılır. Yedeğin de İstanbul’da kalması gerekiyor.</td>
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row" data-i18n="lz.t4.p">Yük dengeleyici</th>
@@ -118,17 +151,70 @@
               <td role="cell" class="why" data-i18n="lz.t4.w">Bir ALB, normal alt ağlarla Local Zone alt ağlarını birlikte kullanamıyor.</td>
             </tr>
             <tr role="row">
-              <th role="rowheader" scope="row" data-i18n="lz.t5.p">Ürün görselleri</th>
-              <td role="cell" class="in-fra"><span class="cell-label" data-i18n="road.fra">Frankfurt</span><span data-i18n="lz.t5.f">S3</span></td>
-              <td role="cell" class="in-fra"><span class="cell-label" data-i18n="road.ist">İstanbul</span><span data-i18n="lz.t5.i">Hâlâ Frankfurt’taki S3</span></td>
-              <td role="cell" class="why" data-i18n="lz.t5.w">Ürün fotoğrafı kişisel veri değil. Zone’daki S3 farklı bir bucket türü ve medya eklentisiyle henüz denenmedi.</td>
+              <th role="rowheader" scope="row" data-i18n="lz.t5.p">Loglar</th>
+              <td role="cell" class="in-fra"><span class="cell-label" data-i18n="road.fra">Frankfurt</span><span data-i18n="lz.t5.f">CloudWatch, 30 gün</span></td>
+              <td role="cell" class="in-ist"><span class="cell-label" data-i18n="road.ist">İstanbul</span><span data-i18n="lz.t5.i">Sunucunun kendi diskinde</span></td>
+              <td role="cell" class="why" data-i18n="lz.t5.w">Loglarda ziyaretçi IP’leri var. Kopya başına en fazla 50 MB tutuluyor, dolunca en eskisi siliniyor.</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row" data-i18n="lz.t6.p">Ürün görselleri</th>
+              <td role="cell" class="in-fra"><span class="cell-label" data-i18n="road.fra">Frankfurt</span><span data-i18n="lz.t6.f">S3</span></td>
+              <td role="cell" class="in-fra"><span class="cell-label" data-i18n="road.ist">İstanbul</span><span data-i18n="lz.t6.i">Hâlâ Frankfurt’taki S3</span></td>
+              <td role="cell" class="why" data-i18n="lz.t6.w">Ürün fotoğrafı kişisel veri değil. Zone’daki S3 farklı bir bucket türü ve medya eklentisiyle henüz denenmedi.</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row" data-i18n="lz.t7.p">Dışarı çıkış</th>
+              <td role="cell" class="in-fra"><span class="cell-label" data-i18n="road.fra">Frankfurt</span><span data-i18n="lz.t7.f">Her alanda bir NAT gateway</span></td>
+              <td role="cell" class="in-fra"><span class="cell-label" data-i18n="road.ist">İstanbul</span><span data-i18n="lz.t7.i">Hâlâ Frankfurt’taki NAT gateway</span></td>
+              <td role="cell" class="why" data-i18n="lz.t7.w">İstanbul’daki desteği henüz doğrulanmadı.</td>
             </tr>
             </tbody>
           </table>
         </section>
 
+        <section id="veri">
+          <h2 data-i18n="lz.toc5">Veri nerede</h2>
+          <p data-i18n="lz.data.intro">Kişisel veri yalnızca veritabanında durmaz. Mağazanın ürettiği ya da taşıdığı her tür veri ve bulunduğu yer:</p>
+          <table class="compare" role="table">
+            <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" data-i18n="lz.d.what">Veri</th><th role="columnheader" scope="col" data-i18n="lz.d.where">Yer</th><th role="columnheader" scope="col" data-i18n="lz.d.note">Açıklama</th></tr></thead>
+            <tbody role="rowgroup">
+            <tr role="row">
+              <th role="rowheader" scope="row" data-i18n="lz.d1.p">Müşteriler, siparişler, kimlik numaraları, yorumlar</th>
+              <td role="cell" class="in-ist"><span class="cell-label" data-i18n="lz.d.where">Yer</span><span data-i18n="road.ist">İstanbul</span></td>
+              <td role="cell" class="why" data-i18n="lz.d1.n">MariaDB’nin şifreli diskinde.</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row" data-i18n="lz.d2.p">Veritabanı yedekleri</th>
+              <td role="cell" class="in-ist"><span class="cell-label" data-i18n="lz.d.where">Yer</span><span data-i18n="road.ist">İstanbul</span></td>
+              <td role="cell" class="why" data-i18n="lz.d2.n">Local Zone’un içindeki snapshot’larda.</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row" data-i18n="lz.d3.p">İşlenen istekler</th>
+              <td role="cell" class="in-ist"><span class="cell-label" data-i18n="lz.d.where">Yer</span><span data-i18n="road.ist">İstanbul</span></td>
+              <td role="cell" class="why" data-i18n="lz.d3.n">WordPress sunucularının belleğinde ve geçici diskinde.</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row" data-i18n="lz.d4.p">Loglardaki ziyaretçi IP’leri</th>
+              <td role="cell" class="in-ist"><span class="cell-label" data-i18n="lz.d.where">Yer</span><span data-i18n="road.ist">İstanbul</span></td>
+              <td role="cell" class="why" data-i18n="lz.d4.n">Sunucunun diskinde.</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row" data-i18n="lz.d5.p">Açılan sayfalar ve doldurulan formlar</th>
+              <td role="cell" class="in-edge"><span class="cell-label" data-i18n="lz.d.where">Yer</span><span>CloudFront</span></td>
+              <td role="cell" class="why" data-i18n="lz.d5.n">CloudFront’tan geçer, orada saklanmaz: sayfalar önbelleğe alınmıyor.</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row" data-i18n="lz.d6.p">Görseller, WordPress imajı, parolalar</th>
+              <td role="cell" class="in-fra"><span class="cell-label" data-i18n="lz.d.where">Yer</span><span data-i18n="road.fra">Frankfurt</span></td>
+              <td role="cell" class="why" data-i18n="lz.d6.n">Müşteriye ait bilgi içermez.</td>
+            </tr>
+            </tbody>
+          </table>
+          <p data-i18n="lz.data.http">Bir eksik var: CloudFront ile yük dengeleyici arasındaki bağlantı şifresiz HTTP. Gerçek müşteri verisi taşıyan bir mağazada bu bölüm de HTTPS olmalı.</p>
+        </section>
+
         <section id="hiz">
-          <h2 data-i18n="lz.toc3">Hız</h2>
+          <h2 data-i18n="lz.toc6">Hız</h2>
           <figure>
             <h3 data-i18n="lz.speed.fig">Sipariş verme süresi</h3>
             <dl class="bars">
@@ -137,13 +223,32 @@
             </dl>
             <figcaption class="note" data-i18n="lz.speed.cap">Türkiye’den k6 ile ölçüldü. Kısa olan daha iyi.</figcaption>
           </figure>
-          <p data-i18n="lz.speed.text">Sipariş verme yaklaşık yarı süreye indi. Diğer dinamik sayfalarla birlikte kazanç %37 ile %67 arasında.</p>
-          <p data-i18n="lz.speed.text2">Her sayfa hızlanmıyor. CloudFront önbellekteki sayfaları zaten İstanbul’dan sunuyordu. Kazanç, önbelleğe alınamayan sayfalarda: sepet, ödeme, hesabım ve yönetim paneli.</p>
+          <p data-i18n="lz.speed.text">Sipariş verme yaklaşık yarı süreye indi. Sunucuda hazırlanan bütün sayfalar hızlandı; önbellekten gelen görseller ise zaten İstanbul’dan geldiği için aynı kaldı.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-labelledby="hiz-tablo">
+          <table class="numbers speeds">
+            <thead><tr><th scope="col" id="hiz-tablo" data-i18n="lz.s.page">İşlem</th><th scope="col" data-i18n="lz.s.fra">Frankfurt (ms)</th><th scope="col" data-i18n="lz.s.ist">İstanbul (ms)</th><th scope="col" data-i18n="lz.s.cut">Kısalma (%)</th></tr></thead>
+            <tbody>
+            <tr><th scope="row" data-i18n="lz.s1">Ana sayfa</th><td>475</td><td>298</td><td>37</td></tr>
+            <tr><th scope="row" data-i18n="lz.s2">Kategori sayfası</th><td>290</td><td>158</td><td>46</td></tr>
+            <tr><th scope="row" data-i18n="lz.s3">Ürün sayfası</th><td>288</td><td>166</td><td>42</td></tr>
+            <tr><th scope="row" data-i18n="lz.s4">Sepete ekleme</th><td>220</td><td>74</td><td>67</td></tr>
+            <tr><th scope="row" data-i18n="lz.s5">Ödeme sayfası</th><td>310</td><td>224</td><td>28</td></tr>
+            <tr><th scope="row" data-i18n="lz.s6">Sipariş verme</th><td>1045</td><td>529</td><td>49</td></tr>
+            <tr><th scope="row" data-i18n="lz.s7">Siparişlerim</th><td>263</td><td>123</td><td>53</td></tr>
+            <tr><th scope="row" data-i18n="lz.s8">Yalnızca ağ (WordPress çalışmadan)</th><td>50</td><td>14</td><td>72</td></tr>
+            <tr><th scope="row" data-i18n="lz.s9">Ürün görseli (önbellekten)</th><td>21</td><td>20</td><td>4</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <h3 data-i18n="lz.speed.how">Ölçüm yöntemi</h3>
+          <p data-i18n="lz.speed.how.1">İstanbul’daki ev bağlantımdan, her ortamda art arda üç tur. Tablodaki sayı, üç turun ortanca sürelerinin ortalaması. Frankfurt 30 Ekim’de, İstanbul 1 Kasım 2026’da ölçüldü. İki tarafta da aynı imaj, aynı örnek veri ve aynı büyüklükte veritabanı (2 vCPU, 8 GB) vardı.</p>
+          <h3 data-i18n="lz.speed.why">Mesafenin payı</h3>
+          <p data-i18n="lz.speed.why.1">Kazancın tamamı mesafeden gelmiyor. Mesafenin payı, ağ satırındaki fark kadar: gidiş-dönüş başına yaklaşık 36 ms. Sayfalar bundan fazla hızlandı. Kalanı büyük olasılıkla Fargate yerine EC2 sunucusu kullanmaktan geliyor. İkisini ayırmak için Frankfurt’ta da EC2 ile ölçmek gerekiyor; bunu henüz yapmadım.</p>
         </section>
 
         <section id="denetim">
-          <h2 data-i18n="lz.toc4">Denetim</h2>
-          <p data-i18n="lz.audit.1">Veri beklenmedik yollardan sızar: Frankfurt’taki loglara düşen IP adresleri, geride kalan eski snapshot’lar, dış servis çağıran eklentiler. Residency Guard hesabı salt okunur tarar ve her bulguyu üç durumdan birine koyar.</p>
+          <h2 data-i18n="lz.toc7">Denetim</h2>
+          <p data-i18n="lz.audit.1">Veritabanını taşımak yetmiyor; veri loglardan, yedeklerden ve eklentilerden de dışarı çıkabiliyor. Bunu denetlemek için Residency Guard’ı yazdım. AWS hesabını salt okunur tarar, her kaynağın nerede durduğuna bakar ve her bulguyu üç durumdan birine koyar.</p>
           <p data-i18n="lz.audit.2">İlk sürümü bilerek en basit haliyle kurdum, sonra denetimin bulduklarını düzelttim.</p>
           <figure>
           <div class="audit">
@@ -164,34 +269,49 @@
             </ul>
           </div>
           </div>
-          <figcaption class="note" data-i18n="lz.audit.cap">Her işaret bir bulgu. Kalan tek ihlal, zone’un Frankfurt üzerinden geçen internet çıkışı. İki rapordaki toplam bulgu sayısı aynı değil (30 ve 17).</figcaption>
+          <figcaption class="note" data-i18n="lz.audit.cap">Her işaret bir bulgu. İki rapordaki toplam bulgu sayısı aynı değil (30 ve 17), çünkü ikincisinde Frankfurt’taki kurulum kapatılmıştı.</figcaption>
           </figure>
+          <h3 data-i18n="lz.found">12 ihlalin sonucu</h3>
+          <p data-i18n="lz.found.1">8’i, karşılaştırma için açık tuttuğum Frankfurt kurulumuna aitti: veritabanı, yedekleri, sunucuları ve logları. O kurulumu kapatınca kapandılar. Kalan 4’ü İstanbul kurulumunun kendi açıklarıydı:</p>
+          <ul>
+            <li data-i18n="lz.f1"><strong>Uygulama logları.</strong> Ziyaretçi IP’leri Frankfurt’taki CloudWatch’a yazılıyordu. Loglar artık İstanbul’daki sunucunun diskinde.</li>
+            <li data-i18n="lz.f2"><strong>Bakım oturumları.</strong> Konteynere bağlanıp çalıştırdığım komutların çıktısı, müşteri e-postalarıyla birlikte Frankfurt’a kaydediliyordu. Bu kaydı kapattım. Bedeli, oturumda ne yapıldığının izinin artık tutulmaması.</li>
+            <li data-i18n="lz.f3"><strong>WooCommerce kullanım istatistikleri.</strong> Mağaza Türkiye dışındaki bir istatistik servisine bağlanıyordu. Son denetim sırasında trafik kaydı kapalıydı; bu yüzden bağlantının kesildiği henüz doğrulanmadı. Yukarıdaki tek “elle bakılmalı” bulgusu bu kontrole ait.</li>
+            <li data-i18n="lz.f4"><strong>NAT gateway.</strong> Sunucuların dışarı çıkışı Frankfurt’tan geçiyor. Kalan tek ihlal bu ve hâlâ açık.</li>
+          </ul>
           <h3 data-i18n="lz.rules">Denetimin 9 kuralı</h3>
           <ol class="rules">
-          <li data-i18n="lz.rg1">Uygulama loglarında IP, e-posta ya da TCKN var mı, log nerede duruyor</li>
-          <li data-i18n="lz.rg2">ECS Exec oturum kayıtlarının yazıldığı yer</li>
-          <li data-i18n="lz.rg3">Zone’un internete ve AWS API’lerine çıkış yolu</li>
-          <li data-i18n="lz.rg4">Uygulamanın çağırdığı dış servisler, DNS sorgularından</li>
-          <li data-i18n="lz.rg5">Türkiye’de kalmalı diye etiketlenmiş kaynakların gerçek konumu</li>
-          <li data-i18n="lz.rg6">Etiketsiz kopyalar: EBS ve RDS snapshot’ları, AWS Backup kayıtları</li>
-          <li data-i18n="lz.rg7">İsteği işleyen ECS task’larının çalıştığı yer</li>
-          <li data-i18n="lz.rg8">Yedek politikasının hedefi ve bölgeler arası kopyası</li>
-          <li data-i18n="lz.rg9">Denetimin kendi verisinin yeri ve saklama süresi</li>
+            <li data-i18n="lz.rg1">Uygulama loglarında IP, e-posta ya da kimlik numarası var mı, log nerede duruyor</li>
+            <li data-i18n="lz.rg2">Bakım oturumu (ECS Exec) kayıtlarının yazıldığı yer</li>
+            <li data-i18n="lz.rg3">Zone’un internete ve AWS servislerine çıkış yolu</li>
+            <li data-i18n="lz.rg4">Uygulamanın çağırdığı dış servisler</li>
+            <li data-i18n="lz.rg5">Türkiye’de kalmalı diye etiketlenmiş kaynakların gerçek konumu</li>
+            <li data-i18n="lz.rg6">Etiketsiz kopyalar: disk ve veritabanı snapshot’ları, AWS Backup kayıtları</li>
+            <li data-i18n="lz.rg7">İstekleri işleyen konteynerlerin çalıştığı yer</li>
+            <li data-i18n="lz.rg8">Yedek politikasının hedefi ve bölgeler arası kopyası</li>
+            <li data-i18n="lz.rg9">Denetimin kendi verisinin yeri ve saklama süresi</li>
           </ol>
-          <p class="note" data-i18n="lz.legal">Bu bir hukuki görüş değil ve KVKK uyumu iddia etmiyor. İddia daha dar: kişisel veriyi tutan kaynaklar Türkiye’de ve bunu otomatik bir denetim kontrol ediyor.</p>
+          <p class="note" data-i18n="lz.legal">Bu bir hukuki görüş değil ve KVKK uyumu iddia etmiyor. İddia daha dar: kişisel veriyi tutan kaynaklar Türkiye’de ve bunu otomatik bir denetim kontrol ediyor. Loglar örneklenerek tarandığı için denetim kesin kanıt da değil.</p>
         </section>
 
         <section id="bedel">
-          <h2 data-i18n="lz.toc5">Bedeli</h2>
+          <h2 data-i18n="lz.toc8">Bedeli</h2>
           <ul>
-            <li data-i18n="lz.cost.1"><strong>Tek lokasyon.</strong> Local Zone tek bir tesis. O durursa mağaza da durur; veritabanı da tek sunucu.</li>
-            <li data-i18n="lz.cost.2"><strong>Daha çok iş.</strong> Yönetilen veritabanı ve Fargate yok. Sunucuların güncellenmesi, yedeklerin denenmesi gerekiyor.</li>
-            <li data-i18n="lz.cost.3"><strong>Frankfurt’ta kalanlar.</strong> NAT gateway, ürün görselleri, imaj deposu, sırlar, Terraform state ve AWS’nin yönetim API’leri.</li>
+            <li data-i18n="lz.cost.1"><strong>Tek lokasyon.</strong> Local Zone tek bir tesis. O durursa mağaza da durur. Veriyi Türkiye dışına çıkarmadan AWS’de geçilecek ikinci bir yer yok.</li>
+            <li data-i18n="lz.cost.2"><strong>Tek veritabanı.</strong> Yedek gecede bir alınıyor. Disk bozulursa son geceye dönülür; o gün girilen siparişler kaybolur.</li>
+            <li data-i18n="lz.cost.3"><strong>Daha çok iş.</strong> Sunucuları ve veritabanını güncellemek, diski izlemek, yedeklerin geri yüklenebildiğini denemek bana düşüyor.</li>
+            <li data-i18n="lz.cost.4"><strong>Frankfurt’a bağlılık.</strong> AWS’nin yönetim servisleri, imaj deposu ve parolalar orada. Verinin yeri değişti, ama kurulum Frankfurt’tan bağımsız değil.</li>
+          </ul>
+          <h3 data-i18n="lz.next">Sıradaki işler</h3>
+          <ul>
+            <li data-i18n="lz.next.1">NAT gateway’i İstanbul’a almak ve dış bağlantıları trafik kaydı açıkken yeniden denetlemek.</li>
+            <li data-i18n="lz.next.2">Frankfurt’ta EC2 ile ölçüp mesafenin etkisini platformunkinden ayırmak.</li>
+            <li data-i18n="lz.next.3">Kişisel veri tutan bir kaynağın Local Zone dışında kurulmasını, kod daha yayına çıkmadan engellemek.</li>
           </ul>
         </section>
 
         <section id="depolar">
-          <h2 data-i18n="lz.toc6">Depolar</h2>
+          <h2 data-i18n="lz.toc9">Depolar</h2>
           <ul class="rows">
             <li><h3><a href="https://github.com/egeeuzun/woocommerce-istanbul-local-zone" target="_blank" rel="noopener" data-i18n="index.infra.name">woocommerce-istanbul-local-zone</a></h3><p data-i18n="index.infra.desc">WooCommerce mağazasını Frankfurt’a ve İstanbul Local Zone’a kuran Terraform modülleri: ağ, yük dengeleyici, ECS, veritabanı, CDN, yedek ve denetim rolü.</p></li>
             <li><h3><a href="https://github.com/egeeuzun/wordpress-shop-demo" target="_blank" rel="noopener" data-i18n="index.image.name">wordpress-shop-demo</a></h3><p data-i18n="index.image.desc">ECS için paketlenmiş demo market. 86 ürün, 150 müşteri, yaklaşık 330 sipariş ve 200 yorumla kendini doldurur. Üst barı, isteğin hangi CloudFront noktasından geçtiğini canlı gösterir.</p></li>

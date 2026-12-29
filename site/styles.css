@@ -262,8 +262,18 @@ tbody th { font-weight: 600; }
 /* Frankfurt / İstanbul karşılaştırması */
 .compare td.in-fra { color: var(--fra-text); font-weight: 600; }
 .compare td.in-ist { color: var(--ist-text); font-weight: 600; }
+.compare td.in-edge { font-weight: 600; }
 .compare .why { width: 36%; font-size: var(--t-s); line-height: 1.5; padding-right: 0; }
 .compare .cell-label { display: none; }
+
+/* draw.io çizimleri: zemin koyu temada da beyaz kalır */
+.drawing a { display: block; min-width: 820px; background: #fff; border: 1px solid var(--line-strong); border-radius: var(--r-plate); cursor: zoom-in; }
+.drawing a:focus-visible { outline-offset: -3px; outline-color: #15211d; }
+.drawing img { display: block; width: 100%; height: auto; }
+html[lang="tr"] .drawing .only-en, html[lang="en"] .drawing .only-tr { display: none; }
+.drawing .note { margin-top: var(--s3); }
+.speeds { max-width: 44rem; }
+.speeds tbody th { white-space: normal; }
 
 /* Süre çubukları */
 .bars { display: grid; gap: var(--s3); margin-block: var(--s4) var(--s3); }
@@ -291,16 +301,6 @@ tbody th { font-weight: 600; }
 .rules { columns: 2; column-gap: var(--s7); padding-left: 1.5em; }
 .rules li { break-inside: avoid; padding-bottom: var(--s2); }
 .rules li::marker { color: var(--ink-2); font-weight: 600; }
-
-/* Bu site: yollar */
-.paths { display: grid; gap: var(--s5); }
-.path h3 { font-size: 1.125rem; margin-bottom: var(--s2); }
-.steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s7); padding: 0; }
-.path li { position: relative; display: grid; align-content: center; min-height: 72px; padding: var(--s3) var(--s4) 9px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-plate); line-height: 1.35; }
-.path li span { font-size: var(--t-s); color: var(--ink-2); }
-.path li + li::before { content: ""; position: absolute; right: calc(100% + 10px); top: 50%; width: calc(var(--s7) - 18px); height: 2px; margin-top: -1px; background: var(--ink); }
-.path li + li::after { content: ""; position: absolute; right: calc(100% + 9px); top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border: solid var(--ink); border-width: 2px 2px 0 0; transform: rotate(45deg); }
-.access td { font-weight: 600; white-space: nowrap; }
 
 /* Site haritası */
 .sitemap h2 { font-size: var(--t-l); letter-spacing: 0; line-height: 1.3; }
@@ -356,18 +356,15 @@ tbody th { font-weight: 600; }
   .switch button { flex: 1; padding-inline: var(--s2); }
   .audit, .charts { grid-template-columns: 1fr; }
   .rules { columns: 1; }
-  .steps { grid-template-columns: 1fr; gap: 28px; }
-  .path li { min-height: 0; }
-  .path li + li::before { right: auto; left: 28px; top: -25px; width: 2px; height: 20px; margin: 0; }
-  .path li + li::after { right: auto; left: 24px; top: -14px; margin: 0; transform: rotate(135deg); }
   .bars > div { grid-template-columns: 1fr; gap: 0; }
+  .speeds :is(th, td) { padding-right: var(--s3); }
 
   .compare, .compare :is(tbody, tr, th, td) { display: block; width: auto; }
   .compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .compare tr { padding-block: var(--s4); border-bottom: 1px solid var(--line); }
   .compare tr :is(th, td) { padding: 0; border: 0; }
   .compare tbody th { font-size: 1.125rem; font-weight: 700; margin-bottom: var(--s1); }
-  .compare tr :is(.in-fra, .in-ist) { display: grid; grid-template-columns: 6em 1fr; }
+  .compare tr :is(.in-fra, .in-ist, .in-edge) { display: grid; grid-template-columns: 6em 1fr; }
   .compare .cell-label { display: block; font-weight: 400; color: var(--ink-2); }
   .compare td.why { width: auto; margin-top: var(--s2); }
 }
