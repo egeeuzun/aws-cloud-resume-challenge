@@ -55,108 +55,79 @@
     </div>
   </header>
 
-  <main id="icerik" class="wrap" tabindex="-1">
-    <section class="hero" id="about">
+  <main id="icerik" class="wrap home" tabindex="-1">
+    <header>
       <h1>Ege Uzun</h1>
-      <div class="hero-text">
-        <p class="lead" data-i18n="hero.subtitle">Bulut altyapıları tasarlıyor, otomasyon çözümleri geliştiriyorum.</p>
-        <p data-i18n="hero.lead">Frankfurt’ta çalışan bir mağazayı, müşteri verisi Türkiye’de kalsın diye AWS İstanbul Local Zone’a taşıdım. Sonra verinin gerçekten orada kalıp kalmadığını denetledim.</p>
-        <p class="actions">
-          <a class="button" href="/local-zone" data-i18n="hero.cta">Projenin tamamını oku</a>
-          <a href="/assets/Ege_Uzun_CV.pdf" target="_blank" rel="noopener" data-i18n="hero.cv">CV’yi aç (PDF)</a>
-        </p>
-      </div>
-    </section>
+      <p data-i18n="hero.lead">AWS üzerinde altyapı kuruyor, tekrar eden işleri Python’la otomatikleştiriyorum. Son projemde demo bir mağazayı Frankfurt’tan İstanbul’a taşıdım, sonra hangi verinin hâlâ yurt dışına çıktığını kontrol ettim.</p>
+      <p class="links">
+        <a href="/assets/Ege_Uzun_CV.pdf" target="_blank" rel="noopener" data-i18n="hero.cv">CV’yi aç (PDF)</a>
+        <a href="https://github.com/egeeuzun" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/egeeuzun" target="_blank" rel="noopener">LinkedIn</a>
+      </p>
+    </header>
 
-    <!-- Mesafe figürü: her satır bir parça, tabela o parçanın bulunduğu şehirde durur -->
-    <section class="road" id="mesafe" data-state="after" aria-labelledby="road-title">
-      <div class="road-head">
-        <h2 id="road-title" data-i18n="road.title">Mağazanın hangi parçası nerede duruyor?</h2>
-        <div class="switch" role="group" aria-label="Taşımadan önceki ya da sonraki durumu göster" data-i18n-aria="road.group">
-          <button type="button" data-road="before" aria-pressed="false" data-i18n="road.before">Taşımadan önce</button>
-          <button type="button" data-road="after" aria-pressed="true" data-i18n="road.after">Taşımadan sonra</button>
-        </div>
-      </div>
-
-      <div class="road-ends">
-        <p class="sign sign-fra"><strong data-i18n="road.fra">Frankfurt</strong><span data-i18n="road.fra.sub"><span>AWS bölgesi,</span> <span>eu-central-1</span></span></p>
-        <p class="sign sign-ist"><strong data-i18n="road.ist">İstanbul</strong><span data-i18n="road.ist.sub"><span>Local Zone,</span> <span>eu-central-1-ist-1a</span></span></p>
-      </div>
-      <div class="ruler" aria-hidden="true"><span>0</span><span>500</span><span data-num="1000">1.000</span><span data-num="1500">1.500</span><span><span data-num="1870">1.870</span> km</span></div>
-
-      <dl class="lanes">
-        <div class="lane lane-moves">
-          <dt data-i18n="road.r1">Mağaza sunucuları</dt>
-          <dd><span class="plate"><span class="show-before" data-i18n="road.r1.b">ECS, Fargate</span><span class="show-after" data-i18n="road.r1.a">ECS, EC2 üzerinde</span><span class="vh">, <span class="show-before" data-i18n="road.fra">Frankfurt</span><span class="show-after" data-i18n="road.ist">İstanbul</span></span></span></dd>
-        </div>
-        <div class="lane lane-moves">
-          <dt data-i18n="road.r2">Müşteri veritabanı</dt>
-          <dd><span class="plate"><span class="show-before" data-i18n="road.r2.b">RDS MariaDB</span><span class="show-after" data-i18n="road.r2.a">MariaDB 11.8, EC2</span><span class="vh">, <span class="show-before" data-i18n="road.fra">Frankfurt</span><span class="show-after" data-i18n="road.ist">İstanbul</span></span></span></dd>
-        </div>
-        <div class="lane lane-moves">
-          <dt data-i18n="road.r3">Veritabanı yedekleri</dt>
-          <dd><span class="plate"><span class="show-before" data-i18n="road.r3.b">RDS, AWS Backup</span><span class="show-after" data-i18n="road.r3.a">EBS snapshot</span><span class="vh">, <span class="show-before" data-i18n="road.fra">Frankfurt</span><span class="show-after" data-i18n="road.ist">İstanbul</span></span></span></dd>
-        </div>
-        <div class="lane lane-moves">
-          <dt data-i18n="road.r4">Yük dengeleyici</dt>
-          <dd><span class="plate"><span data-i18n="road.r4.v">ALB</span><span class="vh">, <span class="show-before" data-i18n="road.fra">Frankfurt</span><span class="show-after" data-i18n="road.ist">İstanbul</span></span></span></dd>
-        </div>
-        <div class="lane">
-          <dt data-i18n="road.r5">Ürün görselleri</dt>
-          <dd><span class="plate"><span data-i18n="road.r5.v">S3</span><span class="vh">, <span class="show-before" data-i18n="road.fra">Frankfurt</span><span class="show-after" data-i18n="road.fra">Frankfurt</span></span></span></dd>
-        </div>
-        <div class="lane">
-          <dt data-i18n="road.r6">İnternete çıkış</dt>
-          <dd><span class="plate"><span data-i18n="road.r6.v">NAT gateway</span><span class="vh">, <span class="show-before" data-i18n="road.fra">Frankfurt</span><span class="show-after" data-i18n="road.fra">Frankfurt</span></span></span></dd>
-        </div>
-        <div class="lane">
-          <dt data-i18n="road.r7">İmaj deposu ve sırlar</dt>
-          <dd><span class="plate"><span data-i18n="road.r7.v">ECR, SSM</span><span class="vh">, <span class="show-before" data-i18n="road.fra">Frankfurt</span><span class="show-after" data-i18n="road.fra">Frankfurt</span></span></span></dd>
-        </div>
-      </dl>
-
-      <div class="order">
-        <p class="order-label" data-i18n="road.order">Sipariş verme süresi</p>
-        <p class="order-value" aria-live="polite"><span class="show-before">1045 ms</span><span class="show-after"><small data-i18n="road.was">önce 1045 ms</small>529 ms</span></p>
-        <div class="order-bar" aria-hidden="true"><span></span></div>
-      </div>
-      <p class="note" data-i18n="road.note">Mesafe iki şehrin merkezi arasında kuş uçuşu, yaklaşık 1.870 km. Süreler Türkiye’den k6 ile ölçüldü. Mağaza bir demodur, içindeki müşteri verisi sentetiktir.</p>
-    </section>
-
-    <section class="block" id="projeler">
+    <section id="projeler">
       <h2 data-i18n="projects.title">Projeler</h2>
-      <article class="feature">
-        <h3><a href="/local-zone" data-i18n="home.lz.title">İstanbul Local Zone’da WooCommerce</a></h3>
-        <div>
-          <p data-i18n="home.lz.text">Taşıma üç ayrı depodan oluşuyor.</p>
-          <ul class="parts">
-            <li data-i18n="home.lz.infra"><strong>Altyapı</strong> Aynı mağazayı Frankfurt’a ve İstanbul’a kuran Terraform kodu.</li>
-            <li data-i18n="home.lz.image"><strong>Demo mağaza</strong> Açılışta kendini kuran ve sentetik veriyle dolduran WordPress imajı.</li>
-            <li data-i18n="home.lz.guard"><strong>Residency Guard</strong> Kişisel verinin nerede durduğunu 9 kuralla kontrol eden salt okunur araç.</li>
-          </ul>
-          <p><a href="/local-zone" data-i18n="home.lz.link">Mimari, ölçümler ve denetim sonuçları</a></p>
-        </div>
-      </article>
-      <ul class="rows">
-        <li><h3><a href="/bu-site" data-i18n="project.crc.name">Cloud Resume Challenge</a></h3><p data-i18n="project.crc.desc">Şu an baktığınız site: S3 ve CloudFront’ta statik sayfalar, Lambda ve DynamoDB’de bir sayaç.</p></li>
-        <li><h3><a href="/auto-m365-user-add" data-i18n="project.m365.name">Auto-M365-User-Add</a></h3><p data-i18n="project.m365.desc">Microsoft Graph API ile Microsoft 365 kullanıcısı açan ve lisans atayan Python betiği.</p></li>
-        <li><h3><a href="https://github.com/barhador/LangChain-French-Election-Analysis" target="_blank" rel="noopener" data-i18n="project.langchain.name">LangChain ile Fransa seçim analizi</a></h3><p data-i18n="project.langchain.desc">Seçim sonuçlarını CSV’den SQLite’a aktarır; doğal dille sorulan soruyu SQL’e çevirip yanıtlar.</p></li>
-        <li><h3><a href="/iris" data-i18n="project.iris.name">Iris veri seti analizi</a></h3><p data-i18n="project.iris.desc">150 çiçek ölçümü üzerinde keşifsel analiz, etkileşimli grafikler ve KNN sınıflandırması.</p></li>
+      <ul class="log">
+        <li>
+          <time datetime="2026-09" data-i18n="date.2026-09">Eylül 2026</time>
+          <div>
+            <h3><a href="/local-zone" data-i18n="home.lz.title">İstanbul Local Zone’da WooCommerce</a></h3>
+            <p data-i18n="home.lz.desc">Demo mağazanın sunucularını ve veritabanını AWS İstanbul Local Zone’a taşıdım. Sipariş verme 1045 ms’den 529 ms’ye indi. Açık kalan bir sorun var: sunucuların dışarı çıkışı hâlâ Frankfurt’tan geçiyor.</p>
+            <figure class="shot">
+              <a href="/local-zone" data-i18n-aria="home.lz.shot.alt" aria-label="Yerel Market demo mağazasının ekran görüntüsü, proje sayfasını açar"><img src="/img/yerel-market.jpg" width="1120" height="600" alt="" /></a>
+            </figure>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-08" data-i18n="date.2026-08">Ağustos 2026</time>
+          <div>
+            <h3><a href="https://github.com/egeeuzun/orbit" target="_blank" rel="noopener" data-i18n="project.orbit.name">Orbit</a></h3>
+            <p data-i18n="project.orbit.desc">Android için WebView tabanlı tarayıcı. Reklamları Brave’in adblock-rust motoruyla engeller, sayfaları yerinde çevirir.</p>
+            <figure class="shot phones">
+              <a href="https://github.com/egeeuzun/orbit" target="_blank" rel="noopener" data-i18n-aria="home.orbit.shot.alt" aria-label="Orbit’in başlangıç sayfası, reklam engelleme paneli ve sayfa çevirisi, GitHub deposunu açar"><img src="/img/orbit-baslangic.jpg" width="480" height="1077" alt="" loading="lazy" /><img src="/img/orbit-engelleme.jpg" width="480" height="1077" alt="" loading="lazy" /><img src="/img/orbit-ceviri.jpg" width="480" height="1077" alt="" loading="lazy" /></a>
+            </figure>
+          </div>
+        </li>
+        <li>
+          <time datetime="2025-10" data-i18n="date.2025-10">Ekim 2025</time>
+          <div>
+            <h3><a href="/bu-site" data-i18n="project.crc.name">Cloud Resume Challenge</a></h3>
+            <p data-i18n="project.crc.desc">Şu an baktığınız site: S3 ve CloudFront’ta statik sayfalar, Lambda ve DynamoDB’de bir sayaç.</p>
+            <figure class="shot">
+              <a href="/bu-site" data-i18n-aria="home.crc.shot.alt" aria-label="Bu sitenin mimari çizimi, ayrıntı sayfasını açar"><img class="only-tr" src="/img/bu-site-tr.png" width="2800" height="1560" alt="" loading="lazy" /><img class="only-en" src="/img/bu-site-en.png" width="2800" height="1560" alt="" loading="lazy" /></a>
+            </figure>
+          </div>
+        </li>
+        <li>
+          <time datetime="2025-03" data-i18n="date.2025-03">Mart 2025</time>
+          <div>
+            <h3><a href="https://github.com/barhador/LangChain-French-Election-Analysis" target="_blank" rel="noopener" data-i18n="project.langchain.name">LangChain ile Fransa seçim analizi</a></h3>
+            <p data-i18n="project.langchain.desc">Seçim sonuçlarını CSV’den SQLite’a aktarır; doğal dille sorulan soruyu SQL’e çevirip yanıtlar.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2024-12" data-i18n="date.2024-12">Aralık 2024</time>
+          <div>
+            <h3><a href="/auto-m365-user-add" data-i18n="project.m365.name">Auto-M365-User-Add</a></h3>
+            <p data-i18n="project.m365.desc">Microsoft Graph API ile Microsoft 365 kullanıcısı açan ve lisans atayan Python betiği.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2024-11" data-i18n="date.2024-11">Kasım 2024</time>
+          <div>
+            <h3><a href="/iris" data-i18n="project.iris.name">Iris veri seti analizi</a></h3>
+            <p data-i18n="project.iris.desc">150 çiçek ölçümü üzerinde keşifsel analiz, etkileşimli grafikler ve KNN sınıflandırması.</p>
+          </div>
+        </li>
       </ul>
-      <p><a class="button button-line" href="/projeler" data-i18n="home.all">Tüm projeler</a></p>
+      <p><a href="/projeler" data-i18n="home.all">Tüm projeler</a></p>
     </section>
 
-    <section class="block contact" id="iletisim">
+    <section id="iletisim">
       <h2 data-i18n="contact.title">İletişim</h2>
-      <div>
-        <p data-i18n="contact.text">Bana en kolay e-postayla ulaşabilirsiniz.</p>
-        <p class="mail"><a href="mailto:info@egeuzun.me">info@egeuzun.me</a></p>
-        <ul class="inline-links">
-          <li><a href="https://github.com/egeeuzun" target="_blank" rel="noopener">github.com/egeeuzun</a></li>
-          <li><a href="https://www.linkedin.com/in/egeeuzun" target="_blank" rel="noopener">linkedin.com/in/egeeuzun</a></li>
-        </ul>
-        <p class="note"><span data-i18n="visitor.label">Bu sayfa şimdiye kadar açıldı:</span> <strong id="visitorCount">–</strong>. <a href="/bu-site#sayac" data-i18n="visitor.how">Nasıl sayılıyor?</a></p>
-      </div>
+      <p><span data-i18n="contact.text">Bana en kolay e-postayla ulaşabilirsiniz.</span> <a href="mailto:info@egeuzun.me">info@egeuzun.me</a></p>
+      <p class="note"><span data-i18n="visitor.label">Bu sayfa şimdiye kadar açıldı:</span> <strong id="visitorCount">–</strong>. <a href="/bu-site#sayac" data-i18n="visitor.how">Nasıl sayılıyor?</a></p>
     </section>
   </main>
 

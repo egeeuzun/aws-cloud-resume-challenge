@@ -62,15 +62,14 @@
       <li>
         <h2><a href="/" data-i18n="footer.home">Ana sayfa</a></h2>
         <div>
-          <p data-i18n="map.home.d">Kim olduğum, taşıma figürü, seçilmiş projeler ve iletişim.</p>
-          <ul><li><a href="/#mesafe" data-i18n="road.title">Mağazanın hangi parçası nerede duruyor?</a></li><li><a href="/#projeler" data-i18n="nav.projects">Projeler</a></li><li><a href="/#iletisim" data-i18n="nav.contact">İletişim</a></li></ul>
+          <ul><li><a href="/#projeler" data-i18n="nav.projects">Projeler</a></li><li><a href="/#iletisim" data-i18n="nav.contact">İletişim</a></li></ul>
         </div>
       </li>
       <li>
         <h2><a href="/local-zone" data-i18n="nav.lz">İstanbul Local Zone</a></h2>
         <div>
           <p data-i18n="map.lz.d">Mağazanın Frankfurt’tan İstanbul’a taşınması.</p>
-          <ul><li><a href="/local-zone#neden" data-i18n="lz.toc1">Neden Local Zone</a></li><li><a href="/local-zone#degisen" data-i18n="lz.toc2">Ne değişti</a></li><li><a href="/local-zone#hiz" data-i18n="lz.toc3">Hız</a></li><li><a href="/local-zone#denetim" data-i18n="lz.toc4">Denetim</a></li><li><a href="/local-zone#bedel" data-i18n="lz.toc5">Bedeli</a></li><li><a href="/local-zone#depolar" data-i18n="lz.toc6">Depolar</a></li></ul>
+          <ul><li><a href="/local-zone#neden" data-i18n="lz.toc1">Neden Local Zone</a></li><li><a href="/local-zone#once" data-i18n="lz.toc2">Önce: Frankfurt</a></li><li><a href="/local-zone#sonra" data-i18n="lz.toc3">Sonra: İstanbul</a></li><li><a href="/local-zone#degisen" data-i18n="lz.toc4">Ne değişti</a></li><li><a href="/local-zone#veri" data-i18n="lz.toc5">Veri nerede</a></li><li><a href="/local-zone#hiz" data-i18n="lz.toc6">Hız</a></li><li><a href="/local-zone#denetim" data-i18n="lz.toc7">Denetim</a></li><li><a href="/local-zone#bedel" data-i18n="lz.toc8">Bedeli</a></li><li><a href="/local-zone#depolar" data-i18n="lz.toc9">Depolar</a></li></ul>
         </div>
       </li>
       <li>
@@ -96,7 +95,7 @@
         <h2><a href="/bu-site" data-i18n="nav.site">Bu site</a></h2>
         <div>
           <p data-i18n="map.site.d">Bu sitenin AWS altyapısı.</p>
-          <ul><li><a href="/bu-site#yollar" data-i18n="site.toc1">Üç yol</a></li><li><a href="/bu-site#sayac" data-i18n="site.toc2">Sayaç</a></li><li><a href="/bu-site#yayin" data-i18n="site.toc3">Yayınlama</a></li><li><a href="/bu-site#tarayici" data-i18n="site.toc5">Tarayıcınızda</a></li></ul>
+          <ul><li><a href="/bu-site#yollar" data-i18n="site.toc1">Mimari</a></li><li><a href="/bu-site#sayac" data-i18n="site.toc2">Sayaç</a></li><li><a href="/bu-site#yayin" data-i18n="site.toc3">Yayınlama</a></li><li><a href="/bu-site#tarayici" data-i18n="site.toc5">Tarayıcınızda</a></li></ul>
         </div>
       </li>
       <li>

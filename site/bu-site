@@ -64,7 +64,7 @@
       <nav class="toc" aria-label="Bu sayfadaki bölümler" data-i18n-aria="aria.toc">
         <p data-i18n="toc.title">Bu sayfada</p>
         <ul>
-          <li><a href="#yollar" data-i18n="site.toc1">Üç yol</a></li>
+          <li><a href="#yollar" data-i18n="site.toc1">Mimari</a></li>
           <li><a href="#sayac" data-i18n="site.toc2">Sayaç</a></li>
           <li><a href="#yayin" data-i18n="site.toc3">Yayınlama</a></li>
           <li><a href="#tarayici" data-i18n="site.toc5">Tarayıcınızda</a></li>
@@ -72,7 +72,7 @@
       </nav>
       <div class="prose">
         <section id="yollar">
-          <h2 data-i18n="site.toc1">Üç yol</h2>
+          <h2 data-i18n="site.toc1">Mimari</h2>
           <figure class="drawing">
             <div class="table-scroll"><a href="/img/bu-site-tr.png" lang="tr" class="only-tr" aria-label="egeuzun.me mimarisi: ziyaretçi CloudFront üzerinden S3’teki sayfaları açar, tarayıcı sayaç için Lambda ve DynamoDB’ye gider, GitHub Actions dosyaları S3 ile eşitler. Tam boy açılır."><img src="/img/bu-site-tr.png" width="2800" height="1560" alt="" loading="lazy" /></a><a href="/img/bu-site-en.png" lang="en" class="only-en" aria-label="egeuzun.me architecture: visitors open pages stored in S3 through CloudFront, the browser calls Lambda and DynamoDB for the counter, and GitHub Actions syncs files to S3. Opens full size."><img src="/img/bu-site-en.png" width="2800" height="1560" alt="" loading="lazy" /></a></div>
             <figcaption class="note" data-i18n="site.draw.cap">Tam boy açmak için çizime tıklayın.</figcaption>

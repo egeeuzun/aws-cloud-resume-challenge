@@ -96,7 +96,7 @@
 
         <section id="sonra">
           <h2 data-i18n="lz.toc3">Sonra: İstanbul</h2>
-          <p data-i18n="lz.ist.intro">Müşteri verisini saklayan her parça ve mağazanın sunucuları yeşil çerçeveye, İstanbul’a geçti.</p>
+          <p data-i18n="lz.ist.intro">Sunucular, yük dengeleyici, veritabanı ve yedekler İstanbul’a geçti (yeşil çerçeve). Loglar ilk sürümde Frankfurt’ta kalmıştı.</p>
           <figure class="drawing">
             <div class="table-scroll"><a href="/img/local-zone-istanbul.png" data-i18n-aria="lz.draw.ist.alt" aria-label="İstanbul Local Zone mimarisi: CloudFront ve WAF, Local Zone içinde ALB, EC2 üzerinde ECS ve MariaDB; Frankfurt’ta NAT gateway, S3, ECR, SSM ve CloudWatch. Tam boy açılır."><img src="/img/local-zone-istanbul.png" width="3422" height="1944" alt="" loading="lazy" /></a></div>
             <figcaption class="note" data-i18n="lz.draw.ist.cap">Çizim denetimden önceki ilk sürümü gösteriyor. Kırmızı log oku artık yok: loglar İstanbul’daki sunucunun diskinde kalıyor. Kırmızı NAT yolu ise hâlâ geçerli. Tam boy açmak için çizime tıklayın.</figcaption>
@@ -170,11 +170,31 @@
             </tr>
             </tbody>
           </table>
+          <h3 data-i18n="lz.code">Koddaki karşılığı</h3>
+          <p data-i18n="lz.code.1">Yedek Local Zone’un içine yazılıyor, veritabanı şifresiz bağlantıyı reddediyor:</p>
+          <pre tabindex="0"><code>resource "aws_dlm_lifecycle_policy" "db" {
+  # …
+      create_rule {
+        interval      = 24
+        interval_unit = "HOURS"
+        location      = "LOCAL_ZONE"
+      }
+}
+
+# …
+require_secure_transport = ON</code></pre>
+          <p class="note"><a href="https://github.com/egeeuzun/woocommerce-istanbul-local-zone/blob/HEAD/modules/db-ec2-mariadb/main.tf" target="_blank" rel="noopener">modules/db-ec2-mariadb/main.tf</a></p>
+          <p data-i18n="lz.code.2">Log, sunucunun diskinde kalıyor ve kopya başına 50 MB’ı geçmiyor:</p>
+          <pre tabindex="0"><code>logDriver = "json-file"
+options = {
+  max-size = "10m"
+  max-file = "5"
+}</code></pre>
+          <p class="note"><a href="https://github.com/egeeuzun/woocommerce-istanbul-local-zone/blob/HEAD/modules/ecs/main.tf" target="_blank" rel="noopener">modules/ecs/main.tf</a></p>
         </section>
 
         <section id="veri">
           <h2 data-i18n="lz.toc5">Veri nerede</h2>
-          <p data-i18n="lz.data.intro">Kişisel veri yalnızca veritabanında durmaz. Mağazanın ürettiği ya da taşıdığı her tür veri ve bulunduğu yer:</p>
           <table class="compare" role="table">
             <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" data-i18n="lz.d.what">Veri</th><th role="columnheader" scope="col" data-i18n="lz.d.where">Yer</th><th role="columnheader" scope="col" data-i18n="lz.d.note">Açıklama</th></tr></thead>
             <tbody role="rowgroup">
@@ -221,27 +241,31 @@
               <div><dt data-i18n="road.fra">Frankfurt</dt><dd class="bar-fra"><span class="bar" style="width:100%"></span><strong>1045 ms</strong></dd></div>
               <div><dt data-i18n="road.ist">İstanbul</dt><dd class="bar-ist"><span class="bar" style="width:50.6%"></span><strong>529 ms</strong></dd></div>
             </dl>
-            <figcaption class="note" data-i18n="lz.speed.cap">Türkiye’den k6 ile ölçüldü. Kısa olan daha iyi.</figcaption>
+            <figcaption class="note" data-i18n="lz.speed.cap">Türkiye’den k6 ile ölçülen ortanca süre. Kısa olan daha iyi.</figcaption>
           </figure>
           <p data-i18n="lz.speed.text">Sipariş verme yaklaşık yarı süreye indi. Sunucuda hazırlanan bütün sayfalar hızlandı; önbellekten gelen görseller ise zaten İstanbul’dan geldiği için aynı kaldı.</p>
           <div class="table-scroll" tabindex="0" role="region" aria-labelledby="hiz-tablo">
           <table class="numbers speeds">
-            <thead><tr><th scope="col" id="hiz-tablo" data-i18n="lz.s.page">İşlem</th><th scope="col" data-i18n="lz.s.fra">Frankfurt (ms)</th><th scope="col" data-i18n="lz.s.ist">İstanbul (ms)</th><th scope="col" data-i18n="lz.s.cut">Kısalma (%)</th></tr></thead>
+            <thead>
+            <tr><th scope="col" rowspan="2" id="hiz-tablo" data-i18n="lz.s.page">İşlem</th><th scope="colgroup" colspan="3" data-i18n="lz.s.p50">Ortanca (p50)</th><th scope="colgroup" colspan="2" data-i18n="lz.s.p95">p95</th></tr>
+            <tr><th scope="col" data-i18n="lz.s.fra">Frankfurt (ms)</th><th scope="col" data-i18n="lz.s.ist">İstanbul (ms)</th><th scope="col" data-i18n="lz.s.cut">Kısalma (%)</th><th scope="col" data-i18n="lz.s.fra">Frankfurt (ms)</th><th scope="col" data-i18n="lz.s.ist">İstanbul (ms)</th></tr>
+            </thead>
             <tbody>
-            <tr><th scope="row" data-i18n="lz.s1">Ana sayfa</th><td>475</td><td>298</td><td>37</td></tr>
-            <tr><th scope="row" data-i18n="lz.s2">Kategori sayfası</th><td>290</td><td>158</td><td>46</td></tr>
-            <tr><th scope="row" data-i18n="lz.s3">Ürün sayfası</th><td>288</td><td>166</td><td>42</td></tr>
-            <tr><th scope="row" data-i18n="lz.s4">Sepete ekleme</th><td>220</td><td>74</td><td>67</td></tr>
-            <tr><th scope="row" data-i18n="lz.s5">Ödeme sayfası</th><td>310</td><td>224</td><td>28</td></tr>
-            <tr><th scope="row" data-i18n="lz.s6">Sipariş verme</th><td>1045</td><td>529</td><td>49</td></tr>
-            <tr><th scope="row" data-i18n="lz.s7">Siparişlerim</th><td>263</td><td>123</td><td>53</td></tr>
-            <tr><th scope="row" data-i18n="lz.s8">Yalnızca ağ (WordPress çalışmadan)</th><td>50</td><td>14</td><td>72</td></tr>
-            <tr><th scope="row" data-i18n="lz.s9">Ürün görseli (önbellekten)</th><td>21</td><td>20</td><td>4</td></tr>
+            <tr><th scope="row" data-i18n="lz.s1">Ana sayfa</th><td>475</td><td>298</td><td>37</td><td>1026</td><td>602</td></tr>
+            <tr><th scope="row" data-i18n="lz.s2">Kategori sayfası</th><td>290</td><td>158</td><td>46</td><td>510</td><td>295</td></tr>
+            <tr><th scope="row" data-i18n="lz.s3">Ürün sayfası</th><td>288</td><td>166</td><td>42</td><td>505</td><td>332</td></tr>
+            <tr><th scope="row" data-i18n="lz.s4">Sepete ekleme</th><td>220</td><td>74</td><td>67</td><td>308</td><td>174</td></tr>
+            <tr><th scope="row" data-i18n="lz.s5">Ödeme sayfası</th><td>310</td><td>224</td><td>28</td><td>639</td><td>353</td></tr>
+            <tr><th scope="row" data-i18n="lz.s6">Sipariş verme</th><td>1045</td><td>529</td><td>49</td><td>1394</td><td>746</td></tr>
+            <tr><th scope="row" data-i18n="lz.s7">Siparişlerim</th><td>263</td><td>123</td><td>53</td><td>400</td><td>322</td></tr>
+            <tr><th scope="row" data-i18n="lz.s8">Yalnızca ağ (WordPress çalışmadan)</th><td>50</td><td>14</td><td>72</td><td>88</td><td>17</td></tr>
+            <tr><th scope="row" data-i18n="lz.s9">Ürün görseli (önbellekten)</th><td>21</td><td>20</td><td>4</td><td>27</td><td>25</td></tr>
             </tbody>
           </table>
           </div>
+          <p class="note" data-i18n="lz.s.note">p95: isteklerin yüzde 95’i bu süreden kısa sürdü.</p>
           <h3 data-i18n="lz.speed.how">Ölçüm yöntemi</h3>
-          <p data-i18n="lz.speed.how.1">İstanbul’daki ev bağlantımdan, her ortamda art arda üç tur. Tablodaki sayı, üç turun ortanca sürelerinin ortalaması. Frankfurt 30 Ekim’de, İstanbul 1 Kasım 2026’da ölçüldü. İki tarafta da aynı imaj, aynı örnek veri ve aynı büyüklükte veritabanı (2 vCPU, 8 GB) vardı.</p>
+          <p data-i18n="lz.speed.how.1">İstanbul’daki ev bağlantımdan, her ortamda art arda üç tur. Tablodaki sayılar üç turun ortalaması. Sipariş adımı tur başına yalnızca 20 kez çalıştı, yani p95 değeri birkaç siparişe dayanıyor. Frankfurt 30 Ekim’de, İstanbul 1 Kasım 2026’da ölçüldü. İki tarafta da aynı imaj, aynı örnek veri ve aynı büyüklükte veritabanı (2 vCPU, 8 GB) vardı.</p>
           <h3 data-i18n="lz.speed.why">Mesafenin payı</h3>
           <p data-i18n="lz.speed.why.1">Kazancın tamamı mesafeden gelmiyor. Mesafenin payı, ağ satırındaki fark kadar: gidiş-dönüş başına yaklaşık 36 ms. Sayfalar bundan fazla hızlandı. Kalanı büyük olasılıkla Fargate yerine EC2 sunucusu kullanmaktan geliyor. İkisini ayırmak için Frankfurt’ta da EC2 ile ölçmek gerekiyor; bunu henüz yapmadım.</p>
         </section>
@@ -269,7 +293,7 @@
             </ul>
           </div>
           </div>
-          <figcaption class="note" data-i18n="lz.audit.cap">Her işaret bir bulgu. İki rapordaki toplam bulgu sayısı aynı değil (30 ve 17), çünkü ikincisinde Frankfurt’taki kurulum kapatılmıştı.</figcaption>
+          <figcaption class="note" data-i18n="lz.audit.cap">Her işaret bir bulgu. Toplamlar farklı (30 ve 17), çünkü ikinci denetimde Frankfurt’taki kurulum kapalıydı. O sırada trafik ve DNS kaydı da kapalıydı: “elle bakılmalı” sayısının 4’ten 1’e inmesi bu yüzden, düzeltme sayılmaz.</figcaption>
           </figure>
           <h3 data-i18n="lz.found">12 ihlalin sonucu</h3>
           <p data-i18n="lz.found.1">8’i, karşılaştırma için açık tuttuğum Frankfurt kurulumuna aitti: veritabanı, yedekleri, sunucuları ve logları. O kurulumu kapatınca kapandılar. Kalan 4’ü İstanbul kurulumunun kendi açıklarıydı:</p>
@@ -279,19 +303,34 @@
             <li data-i18n="lz.f3"><strong>WooCommerce kullanım istatistikleri.</strong> Mağaza Türkiye dışındaki bir istatistik servisine bağlanıyordu. Son denetim sırasında trafik kaydı kapalıydı; bu yüzden bağlantının kesildiği henüz doğrulanmadı. Yukarıdaki tek “elle bakılmalı” bulgusu bu kontrole ait.</li>
             <li data-i18n="lz.f4"><strong>NAT gateway.</strong> Sunucuların dışarı çıkışı Frankfurt’tan geçiyor. Kalan tek ihlal bu ve hâlâ açık.</li>
           </ul>
-          <h3 data-i18n="lz.rules">Denetimin 9 kuralı</h3>
-          <ol class="rules">
-            <li data-i18n="lz.rg1">Uygulama loglarında IP, e-posta ya da kimlik numarası var mı, log nerede duruyor</li>
-            <li data-i18n="lz.rg2">Bakım oturumu (ECS Exec) kayıtlarının yazıldığı yer</li>
-            <li data-i18n="lz.rg3">Zone’un internete ve AWS servislerine çıkış yolu</li>
-            <li data-i18n="lz.rg4">Uygulamanın çağırdığı dış servisler</li>
-            <li data-i18n="lz.rg5">Türkiye’de kalmalı diye etiketlenmiş kaynakların gerçek konumu</li>
-            <li data-i18n="lz.rg6">Etiketsiz kopyalar: disk ve veritabanı snapshot’ları, AWS Backup kayıtları</li>
-            <li data-i18n="lz.rg7">İstekleri işleyen konteynerlerin çalıştığı yer</li>
-            <li data-i18n="lz.rg8">Yedek politikasının hedefi ve bölgeler arası kopyası</li>
-            <li data-i18n="lz.rg9">Denetimin kendi verisinin yeri ve saklama süresi</li>
-          </ol>
-          <p class="note" data-i18n="lz.legal">Bu bir hukuki görüş değil ve KVKK uyumu iddia etmiyor. İddia daha dar: kişisel veriyi tutan kaynaklar Türkiye’de ve bunu otomatik bir denetim kontrol ediyor. Loglar örneklenerek tarandığı için denetim kesin kanıt da değil.</p>
+          <p data-i18n="lz.audit.raw">İlk rapordan, İstanbul kurulumuna ait dört ihlal (kısaltılmış):</p>
+          <pre tabindex="0"><code>RG-001  ❌  /ecs/lz-woo-ist-wordpress    örneklemde 379 IP, 2 e-posta
+RG-002  ❌  /ecs/lz-woo-ist-exec         örneklemde 152 e-posta
+RG-003  ❌  NAT gateway, eu-central-1c   internet ve AWS API trafiği Frankfurt üzerinden çıkıyor
+RG-004  ❌  pixel.wp.com, stats.wp.com   WooCommerce Tracks, 17.8 KiB gitti</code></pre>
+          <p class="note"><span data-i18n="lz.audit.raw.note">Müşteri verisi sentetik.</span> <a href="https://github.com/egeeuzun/residency-guard/blob/HEAD/reports/2026-11-02-deneme.md" target="_blank" rel="noopener" data-i18n="lz.audit.raw.link">İlk raporun tamamı</a></p>
+          <h3 data-i18n="lz.rules">Kural kural sonuç</h3>
+          <div class="table-scroll" tabindex="0" role="region" aria-labelledby="kural-tablo">
+          <table class="numbers rules">
+            <thead>
+            <tr><th scope="col" rowspan="2" id="kural-tablo" data-i18n="lz.r.rule">Kural</th><th scope="colgroup" colspan="3" data-i18n="lz.audit.first">İlk denetim</th><th scope="colgroup" colspan="3" data-i18n="lz.audit.last">Düzeltmelerden sonra</th></tr>
+            <tr><th scope="col" class="st-fail" data-i18n="lz.audit.fail">Türkiye dışında</th><th scope="col" class="st-warn" data-i18n="lz.audit.warn">Elle bakılmalı</th><th scope="col" class="st-pass" data-i18n="lz.audit.pass">Uygun</th><th scope="col" class="st-fail" data-i18n="lz.audit.fail">Türkiye dışında</th><th scope="col" class="st-warn" data-i18n="lz.audit.warn">Elle bakılmalı</th><th scope="col" class="st-pass" data-i18n="lz.audit.pass">Uygun</th></tr>
+            </thead>
+            <tbody>
+            <tr><th scope="row" data-i18n="lz.rg1">Uygulama loglarında IP, e-posta ya da kimlik numarası var mı, log nerede duruyor</th><td>2</td><td>–</td><td>1</td><td>–</td><td>–</td><td>1</td></tr>
+            <tr><th scope="row" data-i18n="lz.rg2">Bakım oturumu (ECS Exec) kayıtlarının yazıldığı yer</th><td>2</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+            <tr><th scope="row" data-i18n="lz.rg3">Zone’un internete ve AWS servislerine çıkış yolu</th><td>1</td><td>–</td><td>1</td><td>1</td><td>–</td><td>1</td></tr>
+            <tr><th scope="row" data-i18n="lz.rg4">Uygulamanın çağırdığı dış servisler</th><td>1</td><td>2</td><td>1</td><td>–</td><td>1</td><td>–</td></tr>
+            <tr><th scope="row" data-i18n="lz.rg5">Türkiye’de kalmalı diye etiketlenmiş kaynakların gerçek konumu</th><td>4</td><td>–</td><td>8</td><td>–</td><td>–</td><td>9</td></tr>
+            <tr><th scope="row" data-i18n="lz.rg6">Etiketsiz kopyalar: disk ve veritabanı snapshot’ları, AWS Backup kayıtları</th><td>–</td><td>–</td><td>1</td><td>–</td><td>–</td><td>1</td></tr>
+            <tr><th scope="row" data-i18n="lz.rg7">İstekleri işleyen konteynerlerin çalıştığı yer</th><td>2</td><td>–</td><td>1</td><td>–</td><td>–</td><td>1</td></tr>
+            <tr><th scope="row" data-i18n="lz.rg8">Yedek politikasının hedefi ve bölgeler arası kopyası</th><td>–</td><td>–</td><td>1</td><td>–</td><td>–</td><td>1</td></tr>
+            <tr><th scope="row" data-i18n="lz.rg9">Denetimin kendi verisinin yeri ve saklama süresi</th><td>–</td><td>2</td><td>–</td><td>–</td><td>–</td><td>1</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p class="note" data-i18n="lz.r.note">Bakım oturumu kuralı son denetimde boş, çünkü o kaydı kapattım.</p>
+          <p class="note" data-i18n="lz.legal">Bu, hukuki görüş ya da KVKK uyum belgesi değil. Denetim yalnızca kaynakların nerede durduğuna bakıyor ve logları örnekleyerek tarıyor, yani kesin kanıt da değil.</p>
         </section>
 
         <section id="bedel">

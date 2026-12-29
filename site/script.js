@@ -1,4 +1,4 @@
-/* Tüm sayfalarda ortak davranış: tema, menü, taşıma figürü, ziyaret sayacı. */
+/* Tüm sayfalarda ortak davranış: tema, menü, ziyaret sayacı. */
 (function () {
   'use strict';
 
@@ -46,21 +46,6 @@
   /* ── 404: geri dön ── */
   var backBtn = document.querySelector('[data-back]');
   if (backBtn) backBtn.addEventListener('click', function () { history.back(); });
-
-  /* ── Taşıma figürü ── */
-  var road = document.querySelector('.road');
-  if (road) {
-    var buttons = road.querySelectorAll('[data-road]');
-    var setRoad = function (state) {
-      road.setAttribute('data-state', state);
-      buttons.forEach(function (b) {
-        b.setAttribute('aria-pressed', String(b.getAttribute('data-road') === state));
-      });
-    };
-    buttons.forEach(function (b) {
-      b.addEventListener('click', function () { setRoad(b.getAttribute('data-road')); });
-    });
-  }
 
   /* ── Dile göre sayı biçimi ── */
   function formatNumbers() {

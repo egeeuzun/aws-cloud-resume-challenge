@@ -54,7 +54,7 @@
     </div>
   </header>
 
-  <main id="icerik" class="wrap" tabindex="-1">
+  <main id="icerik" class="wrap narrow" tabindex="-1">
     <header class="page-head">
       <h1 data-i18n="index.title">Projeler</h1>
       <p class="lead" data-i18n="index.lead">Hepsinin kodu GitHub’da açık. Bazılarının bu sitede ayrıntılı bir sayfası var.</p>
@@ -68,7 +68,6 @@
           <div>
             <p data-i18n="lz.meta.description">Bir WooCommerce mağazasını Frankfurt’tan AWS İstanbul Local Zone’a taşımak: mimari, hız ölçümleri ve veri yerelliği denetimi.</p>
             <p class="tools-used">AWS Local Zones, CloudFront, WAF, k6</p>
-            <p class="links"><a href="/local-zone" data-i18n="index.page">Ayrıntılı sayfa</a></p>
           </div>
         </li>
         <li>
@@ -76,7 +75,6 @@
           <div>
             <p data-i18n="index.infra.desc">WooCommerce mağazasını Frankfurt’a ve İstanbul Local Zone’a kuran Terraform modülleri: ağ, yük dengeleyici, ECS, veritabanı, CDN, yedek ve denetim rolü.</p>
             <p class="tools-used">Terraform, ECS, EC2, RDS, MariaDB, CloudFront</p>
-            <p class="links"><a href="https://github.com/egeeuzun/woocommerce-istanbul-local-zone" target="_blank" rel="noopener" data-i18n="ui.repo">GitHub deposu</a></p>
           </div>
         </li>
         <li>
@@ -84,7 +82,6 @@
           <div>
             <p data-i18n="index.guard.desc">Bir AWS hesabını tarayıp kişisel veri taşıyan her kaynağın nerede durduğunu raporlar. Hesapta hiçbir şeyi değiştirmez.</p>
             <p class="tools-used">Python, boto3, Athena, CloudWatch</p>
-            <p class="links"><a href="https://github.com/egeeuzun/residency-guard" target="_blank" rel="noopener" data-i18n="ui.repo">GitHub deposu</a></p>
           </div>
         </li>
         <li>
@@ -92,7 +89,6 @@
           <div>
             <p data-i18n="index.image.desc">ECS için paketlenmiş demo market. 86 ürün, 150 müşteri, yaklaşık 330 sipariş ve 200 yorumla kendini doldurur. Üst barı, isteğin hangi CloudFront noktasından geçtiğini canlı gösterir.</p>
             <p class="tools-used">Docker, WordPress, WooCommerce</p>
-            <p class="links"><a href="https://github.com/egeeuzun/wordpress-shop-demo" target="_blank" rel="noopener" data-i18n="ui.repo">GitHub deposu</a></p>
           </div>
         </li>
         <li>
@@ -100,7 +96,7 @@
           <div>
             <p data-i18n="project.crc.desc">Şu an baktığınız site: S3 ve CloudFront’ta statik sayfalar, Lambda ve DynamoDB’de bir sayaç.</p>
             <p class="tools-used">S3, CloudFront, Lambda, DynamoDB, GitHub Actions</p>
-            <p class="links"><a href="/bu-site" data-i18n="index.crc.more">Nasıl çalıştığını oku</a><a href="https://github.com/egeeuzun/aws-cloud-resume-challenge" target="_blank" rel="noopener" data-i18n="ui.repo">GitHub deposu</a></p>
+            <p class="links"><a href="https://github.com/egeeuzun/aws-cloud-resume-challenge" target="_blank" rel="noopener" data-i18n="ui.repo">GitHub deposu</a></p>
           </div>
         </li>
       </ul>
@@ -114,7 +110,7 @@
           <div>
             <p data-i18n="project.m365.desc">Microsoft Graph API ile Microsoft 365 kullanıcısı açan ve lisans atayan Python betiği.</p>
             <p class="tools-used">Python, MSAL, Microsoft Graph API</p>
-            <p class="links"><a href="/auto-m365-user-add" data-i18n="index.page">Ayrıntılı sayfa</a><a href="https://github.com/egeeuzun/Auto-m365-user-add" target="_blank" rel="noopener" data-i18n="ui.repo">GitHub deposu</a></p>
+            <p class="links"><a href="https://github.com/egeeuzun/Auto-m365-user-add" target="_blank" rel="noopener" data-i18n="ui.repo">GitHub deposu</a></p>
           </div>
         </li>
       </ul>
@@ -128,7 +124,6 @@
           <div>
             <p data-i18n="project.langchain.desc">Seçim sonuçlarını CSV’den SQLite’a aktarır; doğal dille sorulan soruyu SQL’e çevirip yanıtlar.</p>
             <p class="tools-used">Python, LangChain, Gemini, SQLite, pandas</p>
-            <p class="links"><a href="https://github.com/barhador/LangChain-French-Election-Analysis" target="_blank" rel="noopener" data-i18n="ui.repo">GitHub deposu</a></p>
           </div>
         </li>
         <li>
@@ -136,7 +131,7 @@
           <div>
             <p data-i18n="project.iris.desc">150 çiçek ölçümü üzerinde keşifsel analiz, etkileşimli grafikler ve KNN sınıflandırması.</p>
             <p class="tools-used">Python, scikit-learn, pandas, Plotly</p>
-            <p class="links"><a href="/iris" data-i18n="index.page">Ayrıntılı sayfa</a><a href="https://github.com/egeeuzun/Iris_Dataset_Analysis" target="_blank" rel="noopener" data-i18n="ui.repo">GitHub deposu</a></p>
+            <p class="links"><a href="https://github.com/egeeuzun/Iris_Dataset_Analysis" target="_blank" rel="noopener" data-i18n="ui.repo">GitHub deposu</a></p>
           </div>
         </li>
         <li>
@@ -144,7 +139,6 @@
           <div>
             <p data-i18n="project.orbit.desc">Android için WebView tabanlı tarayıcı. Reklamları Brave’in adblock-rust motoruyla engeller, sayfaları yerinde çevirir.</p>
             <p class="tools-used">Android, WebView, Rust, JNI</p>
-            <p class="links"><a href="https://github.com/egeeuzun/orbit" target="_blank" rel="noopener" data-i18n="ui.repo">GitHub deposu</a></p>
           </div>
         </li>
       </ul>
