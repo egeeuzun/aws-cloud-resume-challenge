@@ -34,3 +34,7 @@ jobs:
         for f in site/iris site/auto-m365-user-add site/local-zone site/projeler site/bu-site site/site-haritasi; do
           aws s3 cp "$f" "s3://ege2-cloud-resume-challenge/$f" --content-type "text/html"
         done
+
+    # Degisen sayfalar CloudFront'ta eski kalmasin. /* tek yol sayilir; ayda 1000 yol ucretsiz.
+    - name: Clear CloudFront cache
+      run: aws cloudfront create-invalidation --distribution-id E2UHC7UO9TESXY --paths "/*" --query Invalidation.Status --output text
