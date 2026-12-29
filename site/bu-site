@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="only light" />
   <title data-i18n="site.meta.title">Bu site nasıl çalışıyor | Ege Uzun</title>
   <meta name="description" content="egeuzun.me’nin altyapısı: S3, CloudFront, Lambda, DynamoDB ve GitHub Actions." data-i18n-content="site.meta.description" />
   <link rel="canonical" href="https://egeuzun.me/bu-site" />
@@ -15,7 +16,7 @@
   <script>
     (function () {
       var t = null;
-      try { t = localStorage.getItem('theme'); } catch (e) {}
+      try { t = localStorage.getItem('theme-choice'); } catch (e) {}
       document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
     })();
   </script>

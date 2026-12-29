@@ -15,7 +15,8 @@
     themeBtn.addEventListener('click', function () {
       var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) { /* depolama kapalı */ }
+      /* Eski 'theme' anahtarı okunmaz: önceki sürüm oraya cihazın temasını kendiliğinden yazıyordu. */
+      try { localStorage.setItem('theme-choice', next); } catch (e) { /* depolama kapalı */ }
       themeBtn.setAttribute('aria-pressed', String(next === 'dark'));
       document.dispatchEvent(new CustomEvent('themechange', { detail: next }));
     });

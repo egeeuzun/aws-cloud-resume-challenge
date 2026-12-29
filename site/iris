@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="only light" />
   <title data-i18n="iris.meta.title">Iris veri seti analizi | Ege Uzun</title>
   <meta name="description" content="Iris veri seti üzerinde keşifsel analiz, etkileşimli grafikler ve KNN modeli." data-i18n-content="iris.meta.description" />
   <link rel="canonical" href="https://egeuzun.me/iris" />
@@ -15,7 +16,7 @@
   <script>
     (function () {
       var t = null;
-      try { t = localStorage.getItem('theme'); } catch (e) {}
+      try { t = localStorage.getItem('theme-choice'); } catch (e) {}
       document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
     })();
   </script>

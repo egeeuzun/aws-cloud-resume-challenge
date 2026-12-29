@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="only light" />
   <title data-i18n="index.meta.title">Projeler | Ege Uzun</title>
   <meta name="description" content="Ege Uzun’un bulut altyapısı, otomasyon, veri ve uygulama projeleri." data-i18n-content="index.meta.description" />
   <link rel="canonical" href="https://egeuzun.me/projeler" />
@@ -15,7 +16,7 @@
   <script>
     (function () {
       var t = null;
-      try { t = localStorage.getItem('theme'); } catch (e) {}
+      try { t = localStorage.getItem('theme-choice'); } catch (e) {}
       document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
     })();
   </script>
